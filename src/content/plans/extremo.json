@@ -1,0 +1,15 @@
+{
+  "name": "Extremo",
+  "tagline": "Infraestructura masiva para networks públicas, eventos especiales y rendimiento extremo.",
+  "price": 18,
+  "currency": "USD",
+  "featured": false,
+  "order": 4,
+  "features": [
+    "16 GB de RAM",
+    "4 vCores CPU",
+    "300 GB Almacenamiento SSD",
+    "5 Backups automáticos"
+  ],
+  "paymenterUrl": "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-extremo/checkout?plan=16"
+}

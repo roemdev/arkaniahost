@@ -1,15 +1,15 @@
 {
-  "name": "Starter",
-  "tagline": "Perfecto para jugar con amigos sin complicaciones.",
-  "price": 4,
+  "name": "Básico",
+  "tagline": "Perfecto para jugar Vanilla con amigos con excelente fluidez y sin complicaciones.",
+  "price": 6,
   "currency": "USD",
   "featured": false,
   "order": 1,
   "features": [
-    "Excelente en Vanilla o Paper",
-    "4 GB de RAM DDR3",
-    "3 vCores CPU",
-    "100 GB SSD"
+    "4 GB de RAM",
+    "2 vCores CPU",
+    "50 GB Almacenamiento SSD",
+    "1 Backup automático"
   ],
-  "paymenterUrl": "https://billing.arkaniahost.xyz/products/servidores-de-minecraft/starter/checkout"
+  "paymenterUrl": "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-basico/checkout?plan=2"
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Avanzado",
+  "tagline": "Máxima potencia para modpacks pesados y alta concurrencia de jugadores.",
+  "price": 14,
+  "currency": "USD",
+  "featured": false,
+  "order": 3,
+  "features": [
+    "12 GB de RAM",
+    "3 vCores CPU",
+    "200 GB Almacenamiento SSD",
+    "3 Backups automáticos"
+  ],
+  "paymenterUrl": "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-avanzado/checkout?plan=14"
+}

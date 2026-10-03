@@ -1,6 +1,6 @@
 {
   "question": "¿Cuántos jugadores soporta cada plan?",
-  "answer": "Depende del tipo de servidor y los mods que uses. En Vanilla puro, 3 GB RAM suele ser suficiente para 5–8 jugadores. Con modpacks medianos (40–80 mods) recomendamos al menos 6 GB. Para modpacks pesados como All the Mods o FTB, 9–12 GB. Si tienes dudas, escríbenos y te ayudamos a elegir.",
+  "answer": "Depende del tipo de servidor y los mods que uses. En Vanilla puro, el Plan Básico (4 GB RAM) es ideal para jugar con amigos sin lag. Para servidores survival con plugins o modpacks ligeros, recomendamos el Plan Intermedio (8 GB). Para modpacks pesados o comunidades grandes, los planes Avanzado (12 GB) y Extremo (16 GB). Si tienes dudas, escríbenos a soporte y te asesoramos.",
   "order": 1,
   "openByDefault": true
 }

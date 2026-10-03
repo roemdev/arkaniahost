@@ -7,7 +7,7 @@ export const NAV_LINKS = [
 
 // FA icon classes para las redes sociales
 export const SOCIAL_LINKS = [
-  { label: "Discord",   icon: "fa-brands fa-discord",   href: "https://discord.arkaniahost.xyz" },
+  { label: "Discord",   icon: "fa-brands fa-discord",   href: "https://discord.com/invite/jA8tx5Vwe5" },
   { label: "Twitter",   icon: "fa-brands fa-twitter",   href: "https://twitter.com/" },
   { label: "Instagram", icon: "fa-brands fa-instagram", href: "https://instagram.com/" },
 ] as const;

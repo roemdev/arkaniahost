@@ -1,0 +1,16 @@
+{
+  "name": "Intermedio",
+  "tagline": "El plan más balanceado para survival con plugins y comunidades en crecimiento.",
+  "price": 10,
+  "currency": "USD",
+  "featured": true,
+  "badge": "Recomendado",
+  "order": 2,
+  "features": [
+    "8 GB de RAM",
+    "3 vCores CPU",
+    "100 GB Almacenamiento SSD",
+    "2 Backups automáticos"
+  ],
+  "paymenterUrl": "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-intermedio/checkout?plan=12"
+}

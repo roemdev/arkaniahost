@@ -1,79 +1,76 @@
 ---
-// Se definen los planes y las URLs de checkout/ticket correspondientes
+// Se definen los planes y las URLs de checkout correspondientes
 const plans = [
   {
-    id: "4",
-    name: "Starter",
+    id: "basico",
+    name: "Básico",
     ram: "4GB",
-    price: "$4",
-    desc: "Ideal para jugar Vanilla con hasta 5 amigos sin complicaciones.",
-    link: "https://billing.arkaniahost.xyz/products/servidores-de-minecraft/starter/checkout",
+    priceMonthly: "$6",
+    priceQuarterly: "$5.40",
+    totalQuarterly: "$16.20",
+    desc: "Ideal para jugar Vanilla con amigos con excelente fluidez y sin complicaciones.",
+    link: "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-basico/checkout?plan=2",
     popular: false,
     specs: [
-      "4GB DDR3 de RAM",
-      "3 vCores CPU",
-      "100GB Almacenamiento SSD",
+      "4GB de RAM",
+      "2 vCores CPU",
+      "50GB Almacenamiento SSD",
+      "1 Backup automático",
       "Ubicación: Pennsylvania, USA",
     ],
   },
   {
-    id: "6",
-    name: "Plus",
-    ram: "6GB",
-    price: "$7",
-    desc: "Perfecto para modpacks modernos y survival con plugins avanzados.",
-    link: "https://billing.arkaniahost.xyz/products/servidores-de-minecraft/plus/checkout",
+    id: "intermedio",
+    name: "Intermedio",
+    ram: "8GB",
+    priceMonthly: "$10",
+    priceQuarterly: "$9.00",
+    totalQuarterly: "$27.00",
+    desc: "El plan más balanceado. Perfecto para survival con plugins, modpacks ligeros y comunidades.",
+    link: "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-intermedio/checkout?plan=12",
     popular: true,
     specs: [
-      "6GB DDR3 de RAM",
+      "8GB de RAM",
       "3 vCores CPU",
       "100GB Almacenamiento SSD",
+      "2 Backups automáticos",
       "Ubicación: Pennsylvania, USA",
     ],
   },
   {
-    id: "8",
-    name: "Pro",
-    ram: "8GB",
-    price: "$10",
-    desc: "Máximo rendimiento para comunidades grandes y mapas con mods pesados.",
-    link: "https://billing.arkaniahost.xyz/products/servidores-de-minecraft/pro/checkout",
+    id: "avanzado",
+    name: "Avanzado",
+    ram: "12GB",
+    priceMonthly: "$14",
+    priceQuarterly: "$12.60",
+    totalQuarterly: "$37.80",
+    desc: "Máxima potencia para modpacks pesados y servidores con alta concurrencia de jugadores.",
+    link: "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-avanzado/checkout?plan=14",
     popular: false,
     specs: [
-      "8GB DDR4 de RAM",
+      "12GB de RAM",
       "3 vCores CPU",
-      "100GB Almacenamiento NVMe",
+      "200GB Almacenamiento SSD",
+      "3 Backups automáticos",
       "Ubicación: Pennsylvania, USA",
     ],
   },
-  // {
-  //   id: "12",
-  //   name: "Elite",
-  //   ram: "12GB",
-  //   price: "$13",
-  //   desc: "La opción definitiva para proyectos públicos y creadores exigentes. Soporta absolutamente cualquier modpack del mercado, una gran cantidad de plugins y decenas de jugadores simultáneos.",
-  //   link: "https://billing.arkaniahost.xyz/products/servidores-de-minecraft/elite/checkout",
-  //   popular: false,
-  //   specs: [
-  //     "12GB DDR4 de RAM",
-  //     "3 vCores CPU",
-  //     "100GB Almacenamiento NVMe",
-  //     "Ubicación: Pennsylvania, USA",
-  //   ],
-  // },
   {
-    id: "custom",
-    name: "Personalizado",
-    ram: "Personalizado",
-    price: "Consultar",
-    desc: "Infraestructura a medida para redes interconectadas y proyectos masivos.",
-    link: "https://billing.arkaniahost.xyz/admin/tickets/create",
+    id: "extremo",
+    name: "Extremo",
+    ram: "16GB",
+    priceMonthly: "$18",
+    priceQuarterly: "$16.20",
+    totalQuarterly: "$48.60",
+    desc: "Infraestructura masiva para networks públicas, eventos especiales y rendimiento extremo.",
+    link: "https://clientes.arkaniahost.xyz/products/minecraft-java/minecraft-extremo/checkout?plan=16",
     popular: false,
     specs: [
-      "RAM adaptable",
-      "vCores adaptables",
-      "Almacenamiento escalable",
-      "Soporte Prioritario 24/7",
+      "16GB de RAM",
+      "4 vCores CPU",
+      "300GB Almacenamiento SSD",
+      "5 Backups automáticos",
+      "Ubicación: Pennsylvania, USA",
     ],
   },
 ];
@@ -87,15 +84,44 @@ const plans = [
   </div>
 
   <div class="max-w-7xl mx-auto px-6">
+    <!-- SELECTOR DE CICLO DE FACTURACIÓN (MENSUAL / TRIMESTRAL -10%) -->
+    <div class="flex flex-col items-center justify-center mb-12 animate-fade-in-up">
+      <div
+        class="inline-flex items-center gap-1.5 p-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md"
+      >
+        <button
+          id="btn-monthly"
+          type="button"
+          class="px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 bg-brand text-white shadow-lg cursor-pointer"
+        >
+          Mensual
+        </button>
+        <button
+          id="btn-quarterly"
+          type="button"
+          class="px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 text-gray-400 hover:text-white cursor-pointer flex items-center gap-1.5"
+        >
+          <span>Trimestral</span>
+          <span
+            class="bg-brand/20 text-brand border border-brand/30 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full"
+          >
+            -10% Ahorro
+          </span>
+        </button>
+      </div>
+      <p id="billing-hint" class="text-xs text-gray-400 font-light mt-3">
+        Precios estándar con renovación mensual.
+      </p>
+    </div>
+
     <!-- CUADRÍCULA DE PLANES -->
     <div
       class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto"
     >
       {
         plans.map((p) => {
-          const isCustom = p.id === "custom";
           return (
-            <div class="flex flex-col h-full rounded-2xl p-6 relative bg-white/[0.02] backdrop-blur-[16px] group border border-white/5 hover:border-brand hover:shadow-[0_0_30px_rgba(204,0,255,0.1)]">
+            <div class="flex flex-col h-full rounded-2xl p-6 relative bg-white/[0.02] backdrop-blur-[16px] group border border-white/5 hover:border-brand hover:shadow-[0_0_30px_rgba(204,0,255,0.1)] transition-all">
               {p.popular && (
                 <div class="absolute -top-3 left-1/2 -translate-x-1/2 pixelated-banner px-2 py-0.5 rounded text-xs uppercase font-bold tracking-wider text-[#2d2417] shadow-sm border border-[#2d2417]/10 z-10 whitespace-nowrap">
                   Recomendado
@@ -110,17 +136,29 @@ const plans = [
                 <div class="flex items-center gap-2 mb-3">
                   <span class="font-black text-3xl flex items-center gap-2">
                     <span class="text-brand">{p.ram}</span>
-                    {!isCustom && <span class="text-white">RAM</span>}
+                    <span class="text-white">RAM</span>
                   </span>
                 </div>
 
-                <div class="flex items-baseline gap-1 text-gray-400">
-                  <span
-                    class={`font-medium ${isCustom ? "text-lg text-white" : "text-xl text-white"}`}
+                <div class="flex flex-col">
+                  <div class="flex items-baseline gap-1 text-gray-400">
+                    <span
+                      class="plan-price font-bold text-3xl text-white transition-all"
+                      data-monthly={p.priceMonthly}
+                      data-quarterly={p.priceQuarterly}
+                    >
+                      {p.priceMonthly}
+                    </span>
+                    <span class="text-xs font-normal">/ mes</span>
+                  </div>
+
+                  <div
+                    class="plan-subtext text-[11px] text-gray-500 mt-1 font-light"
+                    data-monthly="Facturado cada mes"
+                    data-quarterly={`Facturado ${p.totalQuarterly} trimestral`}
                   >
-                    {p.price}
-                  </span>
-                  {!isCustom && <span class="text-xs font-normal">/ mes</span>}
+                    Facturado cada mes
+                  </div>
                 </div>
               </div>
 
@@ -144,25 +182,48 @@ const plans = [
                   href={p.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full py-3.5 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 bg-white/[0.03] text-white border border-white/10 group-hover:bg-brand group-hover:border-brand"
+                  class="w-full py-3.5 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 bg-white/[0.03] text-white border border-white/10 group-hover:bg-brand group-hover:border-brand transition-all"
                 >
-                  {isCustom ? (
-                    <>
-                      <span>Personalizar</span>
-                      <i class="fa-solid fa-arrow-right text-xs" />
-                    </>
-                  ) : (
-                    <>
-                      <span>Ordenar</span>
-                      <i class="fa-solid fa-arrow-right text-xs" />
-                    </>
-                  )}
+                  <span>Ordenar</span>
+                  <i class="fa-solid fa-arrow-right text-xs" />
                 </a>
               </div>
             </div>
           );
         })
       }
+    </div>
+
+    <!-- BANNER DE INFRAESTRUCTURA PERSONALIZADA -->
+    <div class="mt-8 relative z-10">
+      <div
+        class="flex flex-col md:flex-row items-center justify-between gap-5 p-5 md:px-8 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-[16px] hover:border-brand/30 transition-all shadow-lg"
+      >
+        <div class="flex items-center gap-4 text-left">
+          <div
+            class="w-12 h-12 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand flex-shrink-0"
+          >
+            <i class="fa-solid fa-sliders text-xl"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-white mb-0.5">
+              ¿Buscas una infraestructura a medida?
+            </h4>
+            <p class="text-xs text-gray-400 font-light">
+              RAM personalizada, vCores dedicados, almacenamiento escalable y soporte prioritario 24/7 para proyectos masivos.
+            </p>
+          </div>
+        </div>
+        <a
+          href="https://clientes.arkaniahost.xyz/tickets/create"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-shrink-0 px-6 py-3 rounded-xl font-bold text-xs text-white bg-white/[0.04] hover:bg-brand border border-white/10 hover:border-brand transition-all flex items-center gap-2 voxel-button"
+        >
+          <span>Solicitar Plan Personalizado</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
     </div>
 
     <!-- BARRA TÉCNICA HORIZONTAL -->
@@ -186,7 +247,7 @@ const plans = [
             >Procesador</span
           >
           <span class="text-white text-[10px] md:text-[11px] font-medium"
-            >Intel i5-4770S (3 vCore)</span
+            >Intel i5-4770S (2 a 4 vCores)</span
           >
         </div>
         <!-- Memoria -->
@@ -220,7 +281,7 @@ const plans = [
             >Almacenamiento</span
           >
           <span class="text-white text-[10px] md:text-[11px] font-medium"
-            >SSD / NVMe</span
+            >50GB a 300GB SSD</span
           >
         </div>
         <!-- Ubicación -->
@@ -261,6 +322,89 @@ const plans = [
     </div>
   </div>
 </section>
+
+<script>
+  function setupPricingToggle() {
+    const btnMonthly = document.getElementById("btn-monthly");
+    const btnQuarterly = document.getElementById("btn-quarterly");
+    const billingHint = document.getElementById("billing-hint");
+    const priceElements = document.querySelectorAll(".plan-price");
+    const subtextElements = document.querySelectorAll(".plan-subtext");
+
+    if (!btnMonthly || !btnQuarterly) return;
+
+    let isQuarterly = false;
+
+    function updateBilling(quarterly: boolean) {
+      isQuarterly = quarterly;
+
+      if (isQuarterly) {
+        // Estilos de botones
+        btnMonthly?.classList.remove("bg-brand", "text-white", "shadow-lg");
+        btnMonthly?.classList.add("text-gray-400");
+        btnQuarterly?.classList.add("bg-brand", "text-white", "shadow-lg");
+        btnQuarterly?.classList.remove("text-gray-400");
+
+        if (billingHint) {
+          billingHint.textContent =
+            "¡Ahorro del 10% aplicado! Precios equivalentes por mes pagando de forma trimestral.";
+          billingHint.classList.add("text-brand");
+          billingHint.classList.remove("text-gray-400");
+        }
+
+        priceElements.forEach((el) => {
+          const qPrice = el.getAttribute("data-quarterly");
+          if (qPrice) el.textContent = qPrice;
+        });
+
+        subtextElements.forEach((el) => {
+          const qSub = el.getAttribute("data-quarterly");
+          if (qSub) {
+            el.textContent = qSub;
+            el.classList.add("text-brand");
+            el.classList.remove("text-gray-500");
+          }
+        });
+      } else {
+        // Estilos de botones
+        btnQuarterly?.classList.remove("bg-brand", "text-white", "shadow-lg");
+        btnQuarterly?.classList.add("text-gray-400");
+        btnMonthly?.classList.add("bg-brand", "text-white", "shadow-lg");
+        btnMonthly?.classList.remove("text-gray-400");
+
+        if (billingHint) {
+          billingHint.textContent =
+            "Precios estándar con renovación mensual.";
+          billingHint.classList.add("text-gray-400");
+          billingHint.classList.remove("text-brand");
+        }
+
+        priceElements.forEach((el) => {
+          const mPrice = el.getAttribute("data-monthly");
+          if (mPrice) el.textContent = mPrice;
+        });
+
+        subtextElements.forEach((el) => {
+          const mSub = el.getAttribute("data-monthly");
+          if (mSub) {
+            el.textContent = mSub;
+            el.classList.remove("text-brand");
+            el.classList.add("text-gray-500");
+          }
+        });
+      }
+    }
+
+    btnMonthly.addEventListener("click", () => updateBilling(false));
+    btnQuarterly.addEventListener("click", () => updateBilling(true));
+  }
+
+  setupPricingToggle();
+
+  document.addEventListener("astro:after-swap", () => {
+    setupPricingToggle();
+  });
+</script>
 
 <style>
   .pixelated-banner {

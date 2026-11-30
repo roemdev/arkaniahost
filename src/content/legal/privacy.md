@@ -1,42 +1,39 @@
 ---
 title: "Política de Privacidad"
-updatedAt: "21 de mayo de 2026"
+description: "Cómo protegemos tu información personal y los archivos de tu comunidad en ArkaniaHost."
+updatedAt: "29 de noviembre de 2026"
 ---
 
-> *"En ArkaniaHost somos plenamente conscientes de que la confianza es la base de nuestro negocio. Esta Política de Privacidad detalla exhaustivamente nuestras prácticas de recopilación, almacenamiento y uso de datos de clientes."*
+> La confianza de tu comunidad es lo más importante para nosotros. En esta política te explicamos qué datos necesitamos, para qué los usamos y qué no hacemos jamás con ellos.
 
-### 1. ¿Qué datos recopilamos?
+### 1. Información que recopilamos
 
-Recopilamos únicamente la información técnica y personal que es indispensable para entregar el servicio y cumplir regulaciones fiscales. 
+Solo solicitamos lo estrictamente necesario para operar tu servicio y evitar fraudes:
 
-| Tipo de Dato | Detalles Recopilados | Propósito Principal |
+| Categoría | Qué incluye | Para qué se utiliza |
 | :--- | :--- | :--- |
-| **Cliente** | Nombres, apellidos, dirección física, email | Crear la cuenta y emitir facturación. |
-| **Sesión** | Dirección IP, ubicación geográfica, navegador | Prevenir bots abusivos y fraudes. |
-| **Servicio** | Mundos de Minecraft, bases de datos SQL, credenciales | Alojamiento y ejecución del servicio. |
+| **Cuenta en Mi Espacio** | Nombre, correo electrónico y datos de facturación | Crear tu cuenta, enviarte avisos y gestionar pagos. |
+| **Seguridad y Sesión** | Dirección IP y datos básicos de navegador | Prevenir accesos no autorizados y registros automatizados. |
+| **Datos del Servicio** | Mundos, configuraciones, archivos del bot y bases de datos | Alojar y ejecutar tu juego o bot de Discord en el panel. |
 
-### 2. ¿Cómo utilizamos su información?
+### 2. Uso estricto de tu información
 
-> **Importante:** Nuestra postura comercial prohíbe terminantemente la venta, alquiler o mercantilización de bases de datos a terceros. 
+> **Nuestro compromiso:** Nunca vendemos, alquilamos ni compartimos tus datos o bases de datos de jugadores con terceros para fines comerciales.
 
-Toda la información obtenida es utilizada estrictamente con el propósito de:
-- Ejecutar la prestación del servicio técnico y mantenimiento.
-- Procesar cobros y emitir comprobantes de pago.
-- Notificar sobre incidencias técnicas de infraestructura, mantenimientos urgentes y actualizaciones de seguridad importantes.
+Utilizamos tu información exclusivamente para:
+- Aprovisionar tus servidores y brindarte soporte técnico cercano.
+- Procesar renovaciones, mejoras de plan y comprobantes en Mi Espacio.
+- Avisarte sobre mantenimientos programados o alertas de seguridad importantes.
 
-### 3. Terceros y Pasarelas de Pago
+### 3. Procesamiento de Pagos
 
-Delegamos el procesamiento financiero a empresas globales certificadas en normas PCI-DSS (como PayPal o equivalentes). 
+Los pagos se procesan mediante pasarelas externas certificadas bajo estándares PCI-DSS (como PayPal o proveedores integrados en Mi Espacio). **ArkaniaHost nunca ve ni almacena los números completos de tus tarjetas.** Solo recibimos la confirmación de pago para activar tu servicio al instante.
 
-**ArkaniaHost nunca ve, procesa ni almacena directamente los números completos de sus tarjetas de crédito/débito**. Solo recibimos confirmaciones criptográficas de que una transacción fue completada exitosamente, junto con los últimos 4 dígitos como referencia de pago.
+### 4. Retención y Eliminación
 
-### 4. Almacenamiento y Retención de Datos
+* **Tus archivos de servidor o bot:** Al cancelar o vencer el período final de retención, los archivos y respaldos del nodo se eliminan de forma irreversible.
+* **Registros contables:** Por normativa fiscal conservamos los comprobantes básicos de facturación por el plazo legal aplicable, aislados de cualquier uso comercial.
 
-Sus datos personales se resguardan en bases de datos protegidas por cortafuegos robustos y algoritmos de cifrado. 
+### 5. Tus Derechos
 
-* **Al cancelar un servicio:** Eliminamos de forma irreversible todos los datos almacenados en su nodo (mundos, configuraciones). 
-* **Retención legal:** La legislación fiscal internacional nos exige mantener ciertos registros de facturación, por lo que su nombre y comprobantes de compra históricos se conservarán por un período de hasta 5 años, aislados de cualquier uso comercial.
-
-### 5. Derechos de Privacidad
-
-Conforme a las leyes internacionales de privacidad de datos, usted tiene derecho a solicitar la exportación de todos los datos que tenemos sobre usted, o exigir su rectificación y borrado (en caso de no tener pagos pendientes). Cualquier solicitud relativa a la privacidad debe ser encauzada a través de un ticket en su panel de cliente.
+Puedes solicitar acceso, rectificación o eliminación de tus datos personales en cualquier momento abriendo un ticket en **Mi Espacio** o escribiendo a **contacto@arkaniahost.xyz**.

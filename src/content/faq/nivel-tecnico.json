@@ -1,6 +1,7 @@
 {
-  "question": "¿Qué nivel técnico necesito para empezar?",
-  "answer": "Ninguno. Instalación, encendido y respaldos se manejan con botones gráficos, sin necesidad de comandos.",
+  "question": "¿Hace falta saber Linux o programar para manejar el server?",
+  "answer": "No. Todo se controla desde el panel Pterodactyl: prendes, apagas, cambias de versión, subes mods o ves la consola directo en el navegador. Si te trabas con algún error, nos escribes y te echamos una mano.",
+  "category": "general",
   "order": 2,
   "openByDefault": false
 }

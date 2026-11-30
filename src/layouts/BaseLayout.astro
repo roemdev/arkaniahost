@@ -1,45 +1,63 @@
 ---
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import SEO from "../components/SEO.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import { SITE } from "../config/site";
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
 }
 
 const {
-  title = "ArkaniaHost | Hosting Minecraft rápido, simple y listo para jugar",
-  description = "Hosting de servidores de Minecraft en Pennsylvania, USA con almacenamiento SSD y panel Pterodactyl. Java y Bedrock, instalación en un clic.",
+  title = `${SITE.name} | ${SITE.tagline}`,
+  description = SITE.description,
+  image,
+  type = "website",
+  publishedTime,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth overflow-x-hidden">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#13151A" />
     <link rel="icon" href="/favicon.ico" />
-
-    <SEO title={title} description={description} />
-
-    <!-- Font Awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Manrope:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      type={type}
+      publishedTime={publishedTime}
     />
   </head>
 
-  <body class="antialiased relative overflow-x-hidden w-full">
-    <!-- Fondo homogéneo aplicado en global.css -->
+  <body class="min-h-screen flex flex-col bg-bg-base text-ink-primary">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-warm focus:text-bg-base focus:font-semibold"
+    >
+      Ir al contenido principal
+    </a>
 
-    <slot />
+    <Navbar />
+
+    <main id="contenido-principal" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <SpeedInsights />
+    <script src="../scripts/motion.ts"></script>
   </body>
 </html>

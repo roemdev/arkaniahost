@@ -1,51 +1,47 @@
 ---
 title: "Términos de Servicio"
-updatedAt: "21 de mayo de 2026"
+description: "Condiciones claras de uso para los servidores de juegos y bots de Discord alojados en ArkaniaHost."
+updatedAt: "29 de noviembre de 2026"
 ---
 
-> Al acceder y utilizar los servicios proporcionados por ArkaniaHost ("nosotros", "la Empresa"), usted ("el Cliente") acepta estar sujeto a los siguientes Términos de Servicio. Si no está de acuerdo con alguna parte de estos términos, no debe utilizar nuestros servicios.
+> Al contratar o utilizar cualquier servicio de **ArkaniaHost** ("nosotros", "la Plataforma"), aceptas estos Términos de Servicio. Los redactamos de forma clara y transparente para que sepas exactamente cómo cuidamos tu servidor y nuestra red.
 
-### 1. Provisión del Servicio y Cuenta
+### 1. Provisión del Servicio y Tu Cuenta
 
-ArkaniaHost provee infraestructura técnica y alojamiento para servidores de juegos (principalmente Minecraft). Para utilizar el servicio, el Cliente debe proporcionar información veraz, precisa y completa durante el registro. 
+ArkaniaHost ofrece alojamiento especializado para **servidores de juegos multijugador** (Minecraft, Project Zomboid, Rust, Palworld, Valheim, ARK, Terraria, CS2, Garry's Mod, entre otros) y **bots de Discord** (Node.js, Python y Java).
 
-**El Cliente es completamente responsable de mantener la seguridad de sus credenciales** (contraseñas y correos) de acceso al Panel de Control y al Área de Clientes.
+Para activar un servicio en **Mi Espacio**, debes proporcionar datos reales y mantener protegidas tus credenciales de acceso tanto a **Mi Espacio** como al **Panel Pterodactyl**.
 
-### 2. Uso Aceptable (AUP)
+### 2. Uso Aceptable
 
-Los recursos del nodo contratados (RAM, CPU, Almacenamiento SSD) están asignados exclusivamente para ejecutar el software del servidor del juego correspondiente y sus dependencias directas. 
+Los recursos contratados (RAM, CPU, almacenamiento SSD y red) se asignan exclusivamente para ejecutar tu servidor de juego o bot de Discord junto con sus complementos directos.
 
-Queda estrictamente **prohibido** utilizar nuestros servicios para:
-- Alojamiento, distribución o promoción de material que infrinja derechos de autor (software pirateado, bots ilícitos).
-- Ejecución de software malicioso, minería de criptomonedas, o herramientas de escaneo de puertos.
-- Cualquier intento de evadir los límites técnicos (sandbox) de su contenedor para acceder a los archivos del nodo anfitrión u otros contenedores vecinos.
-- Realizar o instigar ataques distribuidos de denegación de servicio (DDoS).
+No está permitido utilizar nuestros nodos para:
+- Distribuir software malicioso, ejecutar minería de criptomonedas o realizar escaneos de red.
+- Iniciar o participar en ataques DDoS o actividades que afecten a otras comunidades.
+- Intentar evadir el aislamiento (sandbox) del contenedor asignado en Pterodactyl.
+- Alojar contenido ilícito o que infrinja derechos de terceros.
 
-> **Penalización:** Detectar violaciones a estas reglas resultará en la terminación inmediata del servicio sin derecho a compensaciones de nuestro SLA ni devoluciones bajo ninguna circunstancia.
+> **Nota importante:** Detectar cualquiera de estas prácticas puede implicar la suspensión o terminación inmediata del servicio sin derecho a reembolso ni créditos SLA.
 
-### 3. Facturación, Suspensión y Terminación
+### 3. Facturación, Renovación y Suspensiones
 
-El servicio operará de forma ininterrumpida siempre y cuando se reciba el pago de la renovación de manera puntual. ArkaniaHost emite facturas 7 días antes de la fecha de expiración.
+Tus servicios operan mes a mes sin contratos forzosos. Emitimos tu factura con **7 días de anticipación** desde Mi Espacio:
 
-| Estado | Días tras vencimiento | Acción sobre el Servicio |
+| Estado | Días tras el vencimiento | Qué ocurre con tu servicio |
 | :---: | :---: | :--- |
-| **Vencimiento** | Día 1 a 3 | Periodo de gracia para pagos tardíos. El servicio continuará activo. |
-| **Suspensión** | Día 4 | Si la factura sigue sin pagarse, el servidor se suspenderá (apagado automático). |
-| **Terminación** | Día 10 | El servicio y todos sus archivos serán eliminados del nodo permanentemente. |
+| **Período de gracia** | Día 1 a 3 | Tu servidor o bot sigue activo mientras completas el pago. |
+| **Suspensión** | Día 4 | El servicio se apaga automáticamente conservando tus archivos. |
+| **Eliminación** | Día 10 | Si no se regulariza el pago, el servicio y sus archivos se eliminan permanentemente. |
 
-### 4. Responsabilidad sobre Datos y Copias de Seguridad
+### 4. Copias de Seguridad y Responsabilidad de Datos
 
-Si bien proporcionamos herramientas de respaldo (Backups Automáticos) en el panel, la responsabilidad final sobre la integridad de los datos recae totalmente en el Cliente. 
-
-ArkaniaHost no será responsable legal ni financieramente por la pérdida de información originada por:
-- Fallas lógicas de plugins.
-- Corrupciones del mapa.
-- Ataques a servidores mal configurados por el Cliente.
+Todos los planes incluyen herramientas de **backups automáticos diarios** en Pterodactyl. Aun así, te recomendamos descargar copias locales antes de realizar cambios mayores (como actualizar versiones de juego o instalar modpacks experimentales). ArkaniaHost no se hace responsable por pérdidas derivadas de plugins dañados, mapas corruptos por el usuario o malas configuraciones externas.
 
 ### 5. Nivel de Servicio (SLA)
 
-Las garantías relacionadas al tiempo de actividad del servidor y las condiciones para reclamos financieros se rigen por nuestro [Acuerdo de SLA y Reembolsos](/legal/sla), que forma parte vinculante de estos Términos.
+Las garantías de disponibilidad y condiciones de reembolso se rigen por nuestro [Acuerdo de SLA y Reembolsos](/legal/sla).
 
-### 6. Modificaciones de los Términos
+### 6. Cambios en estos Términos
 
-ArkaniaHost se reserva el derecho exclusivo de modificar, añadir o retirar partes de estos Términos de Servicio en cualquier momento. Los cambios sustanciales serán notificados por correo electrónico y/o Discord. El uso continuado del servicio después de dichos cambios constituye la aceptación de los mismos.
+Podemos actualizar estos Términos cuando lancemos nuevos servicios o ajustes operativos. Cualquier cambio relevante se comunicará mediante correo electrónico o nuestra comunidad oficial de Discord.

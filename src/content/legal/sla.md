@@ -1,44 +1,38 @@
 ---
 title: "SLA y Reembolsos"
-updatedAt: "21 de mayo de 2026"
+description: "Nuestra garantía de uptime del 99% y política transparente de reembolso en las primeras 72 horas."
+updatedAt: "29 de noviembre de 2026"
 ---
 
-> Nuestro compromiso es mantener su servidor accesible y en funcionamiento el **99% del tiempo** durante un mes calendario. 
+> Nos comprometemos a mantener tus servidores de juegos y bots de Discord disponibles el **99% del tiempo** cada mes calendario.
 
 ### 1. Garantía de Uptime (99% SLA)
 
-Este porcentaje de disponibilidad no incluye mantenimientos programados (los cuales serán notificados con antelación) ni interrupciones causadas por factores ajenos a la infraestructura de ArkaniaHost, tales como:
-- Caídas masivas de red a nivel mundial.
-- Modificaciones del propio usuario en sus archivos que causen crasheos del software.
+La medición cubre la disponibilidad de nuestra infraestructura de red y nodos físicos en Pennsylvania, USA. No contabiliza mantenimientos programados (avisados previamente en Discord y Estado del Sistema) ni caídas causadas por modificaciones del propio usuario en sus archivos, mods o código del bot.
 
-### 2. Compensaciones por Incumplimiento del SLA
+### 2. Compensaciones si no cumplimos el 99%
 
-Si la disponibilidad de su servicio cae por debajo del 99% garantizado en un mes determinado debido a problemas de nuestros nodos o red, usted es elegible para solicitar una compensación:
+Si por un problema en nuestros nodos o red tu servicio cae por debajo del 99% mensual, puedes solicitar crédito en **Mi Espacio** dentro de los **7 días posteriores** al cierre del mes afectado:
 
-| Uptime Mensual | Compensación | Método de entrega |
+| Disponibilidad Mensual | Compensación | Formato |
 | :---: | :---: | :--- |
-| **95% a 98.9%** | 10% del valor mensual | Crédito en cuenta (Saldo virtual) |
-| **Menos del 95%** | 25% del valor mensual | Crédito en cuenta (Saldo virtual) |
+| **95% a 98.9%** | 10% del valor mensual | Crédito en saldo de Mi Espacio |
+| **Menos del 95%** | 25% del valor mensual | Crédito en saldo de Mi Espacio |
 
-> **Nota:** Para reclamar estos créditos, deberá abrir un ticket de soporte dentro de los **7 días posteriores** al mes afectado. 
+### 3. Garantía de Reembolso Inicial (72 Horas)
 
-### 3. Política de Reembolso Inicial (72 Horas)
+Queremos que pruebes nuestra plataforma con total tranquilidad. Todos los planes nuevos de juegos y bots cuentan con una ventana de **72 horas (3 días)** desde el primer pago:
 
-Confiamos en la calidad de nuestra infraestructura. Por ello, ofrecemos una ventana de protección para todos los planes de servidores de juegos en su primer ciclo de facturación.
+* Si experimentas fallos de hardware o latencia anómala originada en nuestra red y nuestro equipo no logra resolverlo en 24 horas, te devolvemos el **100% de tu primer pago**.
 
-* **Duración:** 72 horas (3 días) desde el pago.
-* **Condición:** Experimentar problemas de latencia inusual originados en nuestro nodo o hardware defectuoso.
-* **Resolución:** Si nuestro soporte no logra mitigar la situación en 24 horas, usted puede exigir el **100% de la devolución de su dinero**.
+### 4. Exclusiones
 
-### 4. Excepciones al Reembolso y SLA
+Los créditos o reembolsos no aplican cuando el fallo proviene de:
+- Elegir recursos insuficientes para la carga real (por ejemplo, correr un modpack pesado en el plan inicial).
+- Errores de configuración, código del bot en bucle infinito, plugins incompatibles o mundos dañados subidos manualmente.
+- Suspensiones por incumplimiento de los [Términos de Servicio](/legal/terms).
+- Pagos de renovaciones, mejoras de plan o complementos dedicados.
 
-Los reembolsos en efectivo o créditos SLA **NO** aplican si el tiempo de inactividad o la insatisfacción deriva de:
+### 5. Contracargos (Disputas)
 
-- **Mala gestión de recursos:** Crasheos del servidor provocados por el consumo excesivo de memoria debido a una mala selección de plan (Ej: Intentar correr 200 mods en 2GB de RAM).
-- **Configuraciones rotas:** Errores del usuario (archivos `server.properties` rotos, loops infinitos en comandos, mundos corruptos subidos vía FTP).
-- **Infracciones:** Cuentas suspendidas por haber infringido los Términos de Servicio (Ej: ataques de red, intentos de vulneración del panel).
-- **Tipos de producto:** Pagos correspondientes a renovaciones, mejoras (upgrades), IPs Dedicadas o Dominios.
-
-### 5. Chargebacks (Reversión de cargos)
-
-> **Advertencia de Seguridad:** Iniciar una disputa en PayPal o con su banco emisor antes de tratar el caso con nuestro equipo resultará en la terminación inmediata e irrevocable de todos sus servicios actuales y el bloqueo permanente de su cuenta para prevenir futuras contrataciones.
+Si tienes cualquier inconveniente con un cobro, escríbenos primero por **Mi Espacio** o **Discord** y lo resolvemos persona a persona. Abrir una disputa o contracargo bancario sin contactarnos primero conlleva la suspensión preventiva de la cuenta y sus servicios asociados.

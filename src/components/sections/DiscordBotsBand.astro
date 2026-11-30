@@ -1,0 +1,134 @@
+---
+import { ArrowUpRight, Bot, Check, Cpu } from "@lucide/astro";
+import { BOT_RUNTIMES, BOT_USE_CASES } from "../../data/catalog";
+import { paymenterProductUrl } from "../../config/site";
+import SectionHeader from "./SectionHeader.astro";
+---
+
+<section class="py-20 border-t border-white/[0.06] relative overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -left-28 top-1/3 h-80 w-80 rounded-full bg-indigo-discord/15 blur-3xl"
+  ></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 relative z-10">
+    <SectionHeader
+      eyebrow="Bots de Discord 24/7"
+      title="Tu bot siempre prendido, sin dejar tu PC encendida"
+      description="Corre tu bot en Node.js, Python o Java las 24 horas para manejar tickets, música, roles o conectarlo con tu servidor de juego."
+      accent="discord"
+    />
+
+    <!-- Runtimes soportados -->
+    <div data-stagger-group class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {BOT_RUNTIMES.map((rt) => (
+        <div
+          data-stagger-item
+          class="surface-card rounded-2xl p-6 border border-indigo-discord/20 hover:border-indigo-discord/45 transition-colors"
+        >
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink-primary">
+              <Cpu class="w-4 h-4 text-indigo-300" />
+              {rt.name}
+            </div>
+            <span class="rounded-full bg-indigo-discord/15 border border-indigo-discord/30 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
+              {rt.badge}
+            </span>
+          </div>
+
+          <p class="text-sm text-ink-secondary leading-relaxed mb-4">
+            {rt.description}
+          </p>
+
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            {rt.libraries.map((lib) => (
+              <span class="rounded-md bg-white/[0.04] border border-white/[0.06] px-2 py-0.5 text-[11px] font-mono text-ink-muted">
+                {lib}
+              </span>
+            ))}
+          </div>
+
+          <div class="text-[11px] font-mono text-indigo-200/80 pt-3 border-t border-white/[0.06]">
+            {rt.commandHint}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Niveles de comunidad para Bots -->
+    <div data-stagger-group class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {BOT_USE_CASES.map((plan) => (
+        <article
+          data-stagger-item
+          class:list={[
+            "surface-card rounded-2xl p-6 flex flex-col justify-between",
+            plan.featured
+              ? "border-indigo-discord/45 bg-gradient-to-b from-indigo-discord/[0.1] to-bg-surface"
+              : "border-white/[0.08]",
+          ]}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                {plan.stage}
+              </span>
+              {plan.featured && (
+                <span class="rounded-full bg-indigo-discord/20 border border-indigo-discord/40 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-200">
+                  Más elegido
+                </span>
+              )}
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-ink-primary mb-2">
+              {plan.title}
+            </h3>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-5">
+              {plan.description}
+            </p>
+
+            <ul class="space-y-2.5 mb-6">
+              {plan.includes.map((item) => (
+                <li class="flex items-start gap-2.5 text-xs text-ink-secondary">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] uppercase tracking-wider text-ink-muted">
+                A partir de
+              </span>
+              <span class="font-display text-2xl font-extrabold text-ink-primary">
+                ${plan.startingPrice}
+                <span class="text-xs font-normal text-ink-muted"> USD/mes</span>
+              </span>
+            </div>
+
+            <a
+              href={paymenterProductUrl(plan.paymenterSlug)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-discord px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0"
+            >
+              <Bot class="w-4 h-4" />
+              Ver planes
+              <ArrowUpRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <a
+        href="/bots"
+        class="text-sm font-medium text-indigo-300 hover:text-indigo-200 underline underline-offset-4"
+      >
+        Ver todos los detalles de Hosting para Bots de Discord →
+      </a>
+    </div>
+  </div>
+</section>

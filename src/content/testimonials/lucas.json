@@ -1,8 +1,9 @@
 {
   "name": "Lucas T.",
   "initials": "LT",
-  "plan": "Plan Pro",
-  "quote": "Tenemos un modpack pesado y el procesador lo maneja súper bien. Muy recomendados.",
-  "rating": 4.5,
+  "community": "Gremio Rust & MC",
+  "serviceType": "Rust + Minecraft Modded",
+  "quote": "El panel es súper claro y cuando tuve una duda con un error de config en Discord me respondieron en menos de diez minutos.",
+  "rating": 5,
   "order": 3
 }

@@ -1,0 +1,7 @@
+{
+  "question": "¿De verdad responden en menos de 15 minutos?",
+  "answer": "Sí. Tanto por ticket en Mi Espacio como en Discord te atiende una persona del equipo técnico, sin respuestas automáticas de relleno.",
+  "category": "soporte",
+  "order": 3,
+  "openByDefault": false
+}

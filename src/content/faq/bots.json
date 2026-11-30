@@ -1,0 +1,7 @@
+{
+  "question": "¿Cómo funciona el hosting para Bots de Discord?",
+  "answer": "Desde $2 USD/mes corres tu bot en Node.js, Python o Java las 24 horas sin que se apague por inactividad. Subes tu código por web o SFTP, instala dependencias y ves los logs en vivo.",
+  "category": "bots",
+  "order": 5,
+  "openByDefault": false
+}

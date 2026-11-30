@@ -1,0 +1,7 @@
+{
+  "question": "¿Incluyen backups diarios, subdominio y slots libres?",
+  "answer": "Sí. Tienes copia de seguridad automática todos los días, un subdominio gratis para no pasar IPs largas y no bloqueamos la cantidad de slots.",
+  "category": "juegos",
+  "order": 6,
+  "openByDefault": false
+}

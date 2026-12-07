@@ -1,188 +1,175 @@
 import { useMemo, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { ArrowUpRight, Check, Search, Sparkles } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import {
   GAME_CATEGORIES,
   GAMES_CATALOG,
   getGameCheckoutUrl,
   type GameCategory,
+  type GameItem,
 } from "../../data/catalog";
 
 interface Props {
-  limit?: number;
   showFilters?: boolean;
+  variant?: "bento" | "explorer";
 }
 
-const ACCENT_STYLES = {
-  amber: {
-    badge: "bg-amber-warm/15 text-amber-warm border-amber-warm/30",
-    glow: "group-hover:border-amber-warm/40",
-  },
-  coral: {
-    badge: "bg-coral/15 text-coral border-coral/30",
-    glow: "group-hover:border-coral/40",
-  },
-  mint: {
-    badge: "bg-mint/15 text-mint border-mint/30",
-    glow: "group-hover:border-mint/40",
-  },
-  indigo: {
-    badge: "bg-indigo-discord/15 text-indigo-300 border-indigo-discord/30",
-    glow: "group-hover:border-indigo-discord/40",
-  },
-} as const;
+function HairlineGameCell({ game }: { game: GameItem }) {
+  return (
+    <article className="bg-bg-surface hover:bg-bg-elevated transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6 min-w-0">
+      <div className="space-y-3">
+        <div className="space-y-1">
+          <h3 className="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+            {game.name}
+          </h3>
+          <p className="font-mono text-xs text-ink-muted">{game.specs}</p>
+        </div>
 
-export default function GameCatalogGrid({ limit, showFilters = true }: Props) {
+        <p className="text-sm text-ink-secondary leading-relaxed">
+          {game.tagline}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t hairline-border text-xs">
+        <span className="text-ink-muted">{game.recommendedFor}</span>
+
+        <a
+          href={getGameCheckoutUrl(game.paymenterSlug)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink-primary hover:text-violet-soft font-medium inline-flex items-center gap-1 shrink-0 transition-colors"
+        >
+          Crear
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+export default function GameCatalogGrid({
+  showFilters = true,
+  variant = "explorer",
+}: Props) {
   const [category, setCategory] = useState<GameCategory>("todos");
   const [query, setQuery] = useState("");
 
+  const orderedCatalog = useMemo(
+    () => [...GAMES_CATALOG].sort((a, b) => a.popularityRank - b.popularityRank),
+    []
+  );
+
   const filteredGames = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = GAMES_CATALOG.filter((game) => {
+    return orderedCatalog.filter((game) => {
       const matchesCat = category === "todos" || game.category === category;
       const matchesQuery =
         !q ||
         game.name.toLowerCase().includes(q) ||
         game.tagline.toLowerCase().includes(q) ||
-        game.features.some((f) => f.toLowerCase().includes(q));
+        game.editionBadge.toLowerCase().includes(q) ||
+        game.categoryLabel.toLowerCase().includes(q);
       return matchesCat && matchesQuery;
     });
-    return limit ? list.slice(0, limit) : list;
-  }, [category, query, limit]);
+  }, [orderedCatalog, category, query]);
+
+  if (variant === "bento") {
+    const [minecraft, ...rest] = orderedCatalog;
+
+    return (
+      <div className="space-y-4">
+        {/* MINECRAFT */}
+        <article className="minimal-card rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl min-w-0">
+            <div className="space-y-1">
+              <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink-primary">
+                {minecraft.name}
+              </h3>
+              <p className="font-mono text-xs text-violet-soft">
+                {minecraft.specs}
+              </p>
+            </div>
+
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              {minecraft.tagline}
+            </p>
+
+            <p className="text-xs text-ink-muted pt-0.5">
+              {minecraft.highlights.join(" · ")}
+            </p>
+          </div>
+
+          <a
+            href={getGameCheckoutUrl(minecraft.paymenterSlug)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary px-5 py-2.5 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0 self-start lg:self-center"
+          >
+            Crear servidor
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </article>
+
+        {/* PALWORLD, PROJECT ZOMBOID, ENSHROUDED, HYTALE */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+          {rest.map((game) => (
+            <HairlineGameCell key={game.id} game={game} />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="space-y-8">
-        {showFilters && (
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar juegos">
-              {GAME_CATEGORIES.map((cat) => {
-                const active = category === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setCategory(cat.id)}
-                    className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                      active
-                        ? "text-ink-primary"
-                        : "text-ink-muted hover:text-ink-secondary bg-white/[0.03] border border-white/[0.06]"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="games-filter-pill"
-                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-xl bg-amber-warm/15 border border-amber-warm/35 -z-10"
-                      />
-                    )}
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar juego o mod (ej. Rust, Forge)..."
-                aria-label="Buscar juego en el catálogo"
-                className="w-full rounded-xl bg-bg-surface border border-white/[0.09] pl-10 pr-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-amber-warm/50 transition-colors"
-              />
-            </div>
+    <div className="space-y-6">
+      {showFilters && (
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b hairline-border">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar juegos">
+            {GAME_CATEGORIES.map((cat) => {
+              const active = category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setCategory(cat.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                    active
+                      ? "bg-bg-elevated text-ink-primary font-medium"
+                      : "text-ink-secondary hover:text-ink-primary"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
-        )}
 
-        {filteredGames.length === 0 ? (
-          <div className="surface-card rounded-2xl p-10 text-center space-y-3">
-            <p className="font-display text-lg font-semibold text-ink-primary">
-              No vimos ese juego en la lista
-            </p>
-            <p className="text-sm text-ink-secondary max-w-md mx-auto">
-              Pregúntanos por Discord o en Mi Espacio: si corre en Pterodactyl, lo podemos preparar.
-            </p>
+          <div className="relative w-full md:w-64">
+            <Search className="w-3.5 h-3.5 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar juego..."
+              aria-label="Buscar juego"
+              className="w-full rounded-lg bg-bg-surface border hairline-border pl-8 pr-3 py-2 text-sm text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-white/25"
+            />
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredGames.map((game) => {
-                const styles = ACCENT_STYLES[game.accentColor];
-                return (
-                  <motion.article
-                    key={game.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.25 }}
-                    className={`group surface-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 ${styles.glow} hover:-translate-y-1`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-3 mb-4">
-                        <div>
-                          <h3 className="font-display text-xl font-bold text-ink-primary">
-                            {game.name}
-                          </h3>
-                          <p className="text-xs text-ink-muted mt-0.5">{game.recommendedFor}</p>
-                        </div>
+        </div>
+      )}
 
-                        {game.badge && (
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shrink-0 ${styles.badge}`}
-                          >
-                            <Sparkles className="w-3 h-3" />
-                            {game.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      <p className="text-sm text-ink-secondary leading-relaxed mb-5">
-                        {game.tagline}
-                      </p>
-
-                      <ul className="space-y-2.5 mb-6">
-                        {game.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5 text-xs text-ink-secondary">
-                            <Check className="w-4 h-4 text-mint shrink-0 mt-0.5" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4">
-                      <div>
-                        <span className="block text-[11px] uppercase tracking-wider text-ink-muted">
-                          A partir de
-                        </span>
-                        <span className="font-display text-2xl font-extrabold text-ink-primary">
-                          ${game.startingPrice}
-                          <span className="text-xs font-normal text-ink-muted"> USD/mes</span>
-                        </span>
-                      </div>
-
-                      <a
-                        href={getGameCheckoutUrl(game.paymenterSlug)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0"
-                      >
-                        Ver planes
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </div>
-        )}
-      </div>
-    </MotionConfig>
+      {filteredGames.length === 0 ? (
+        <div className="minimal-card rounded-xl p-6 text-sm text-ink-secondary">
+          No encontramos juegos con ese nombre.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+          {filteredGames.map((game) => (
+            <HairlineGameCell key={game.id} game={game} />
+          ))}
+        </div>
+      )}
+    </div>
   );
 }

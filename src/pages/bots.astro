@@ -1,130 +1,86 @@
 ---
-import { ArrowUpRight, Bot, CircleCheck, Cpu, MessageCircle, RefreshCw, ShieldCheck, Terminal } from "@lucide/astro";
+import { ArrowUpRight, Check } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import DiscordBotsBand from "../components/sections/DiscordBotsBand.astro";
-import CommunityCta from "../components/sections/CommunityCta.astro";
-import SectionHeader from "../components/sections/SectionHeader.astro";
+import { BOT_RUNTIMES, BOT_USE_CASES } from "../data/catalog";
 import { SITE, paymenterProductUrl } from "../config/site";
-
-const botHighlights = [
-  {
-    icon: RefreshCw,
-    title: "Encendido 24/7 sin suspensiones",
-    desc: "Tu bot no se duerme por falta de uso ni depende de que mantengas tu computadora prendida toda la noche.",
-  },
-  {
-    icon: Terminal,
-    title: "Consola en vivo y despliegue simple",
-    desc: "Sube un .zip desde el navegador o conéctate por SFTP. El panel instala dependencias y muestra logs al instante.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Backups automáticos diarios",
-    desc: "Tus bases de datos locales (SQLite/JSON) y configuraciones se respaldan cada día para que no pierdas datos de economía o tickets.",
-  },
-  {
-    icon: Cpu,
-    title: "Conecta Discord con tu juego",
-    desc: "Aloja tu servidor de juego y tu bot en la misma red de Pennsylvania para integraciones de whitelist, chat cruzado o estado.",
-  },
-];
 ---
 
 <BaseLayout
-  title="Hosting para Bots de Discord desde $2/mes | ArkaniaHost"
-  description="Aloja tu bot de Discord en Node.js, Python o Java 24/7 desde $2 USD/mes. Panel Pterodactyl, consola en vivo, backups diarios y soporte humano."
+  title="Bots de Discord | ArkaniaHost"
+  description="Mantén tu bot de Discord encendido las 24 horas en Node.js, Python o Java con 256 MB de RAM en Pennsylvania."
 >
-  <section class="relative overflow-hidden bg-grid-warm py-16 md:py-22 border-b border-white/[0.06]">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-indigo-discord/20 blur-3xl"
-    ></div>
-
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6 relative z-10">
-      <span class="inline-flex items-center gap-2 rounded-full bg-indigo-discord/15 border border-indigo-discord/35 px-3.5 py-1 text-xs font-semibold text-indigo-300">
-        <Bot class="w-3.5 h-3.5" />
-        Bots de Discord desde ${SITE.pricing.botsFrom} USD/mes
-      </span>
-
-      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-ink-primary leading-tight">
-        Tu bot de Discord <span class="text-gradient-discord">prendido 24/7</span>
-      </h1>
-
-      <p class="text-base sm:text-lg text-ink-secondary max-w-2xl mx-auto leading-relaxed">
-        Corre bots en <strong class="text-ink-primary">Node.js, Python o Java</strong> desde $2/mes. Sin dejar tu computadora encendida ni pelear con configuraciones de un VPS.
+  <section class="py-12 sm:py-16 border-b hairline-border">
+    <div class="site-container space-y-4">
+      <p class="font-mono text-xs text-ink-muted">
+        {SITE.freeSpecs.botRamRange} RAM · {SITE.location}
       </p>
-
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink-primary">
+        Bots de Discord 24/7
+      </h1>
+      <p class="text-sm sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
+        Deja tu bot encendido todo el día con {SITE.freeSpecs.botRamRange} de RAM sin costo. Sube tus archivos desde el navegador, consulta su estado en vivo y configura copias de seguridad.
+      </p>
+      <div class="pt-1">
         <a
           href={paymenterProductUrl("discord-bots")}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-discord px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
+          class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
         >
-          Ver planes en Mi Espacio
+          Crear bot en Mi Espacio
           <ArrowUpRight class="w-4 h-4" />
         </a>
-        <a
-          href={SITE.urls.discord}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
-        >
-          <MessageCircle class="w-4 h-4" />
-          Asesoría en Discord
-        </a>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-5 pt-4 text-xs text-ink-secondary">
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Activación inmediata
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Node 20/22, Python 3.12 y Java 21
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Soporte humano en &lt; 15 min
-        </span>
       </div>
     </div>
   </section>
 
-  <!-- Band principal con runtimes + planes desde $2 -->
-  <DiscordBotsBand />
+  <section class="py-12 sm:py-16 border-b hairline-border">
+    <div class="site-container space-y-6">
+      <h2 class="font-display text-xl font-semibold text-ink-primary">Opciones compatibles</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+        {BOT_RUNTIMES.map((rt) => (
+          <div class="bg-bg-surface p-6 space-y-2 min-w-0">
+            <p class="font-mono text-[11px] text-ink-muted">{rt.commandHint}</p>
+            <h3 class="font-display text-base font-semibold text-ink-primary">{rt.name}</h3>
+            <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">{rt.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-  <!-- Ventajas técnicas amigables -->
-  <section class="py-16 border-t border-white/[0.06] bg-bg-subtle/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <SectionHeader
-        eyebrow="Sin dolor de cabeza"
-        title="Más simple que administrar un VPS"
-        description="No necesitas configurar systemd, pm2, puertos ni cortafuegos. Subes tu código y el panel se encarga de mantenerlo vivo."
-        accent="discord"
-      />
-
-      <div data-stagger-group class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {botHighlights.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div data-stagger-item class="surface-card rounded-2xl p-6 flex gap-4">
-              <div class="w-11 h-11 rounded-xl bg-indigo-discord/15 border border-indigo-discord/30 text-indigo-300 flex items-center justify-center shrink-0">
-                <Icon class="w-5 h-5" />
-              </div>
-              <div>
-                <h3 class="font-display text-lg font-bold text-ink-primary mb-1.5">
-                  {item.title}
-                </h3>
-                <p class="text-sm text-ink-secondary leading-relaxed">{item.desc}</p>
-              </div>
+  <section class="py-12 sm:py-16 bg-bg-subtle">
+    <div class="site-container space-y-6">
+      <h2 class="font-display text-xl font-semibold text-ink-primary">Usos habituales</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+        {BOT_USE_CASES.map((plan) => (
+          <article class="bg-bg-surface p-6 flex flex-col justify-between gap-6 min-w-0">
+            <div class="space-y-2.5">
+              <p class="font-mono text-[11px] text-ink-muted">{plan.ramBadge}</p>
+              <h3 class="font-display text-base font-semibold text-ink-primary">{plan.title}</h3>
+              <p class="text-xs sm:text-sm text-ink-secondary leading-relaxed">{plan.description}</p>
+              <ul class="space-y-1.5 pt-2 text-xs text-ink-secondary">
+                {plan.includes.map((item) => (
+                  <li class="flex items-center gap-2">
+                    <Check class="w-3.5 h-3.5 text-mint shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          );
-        })}
+
+            <a
+              href={paymenterProductUrl(plan.paymenterSlug)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-medium text-ink-primary hover:text-violet-soft inline-flex items-center gap-1 pt-4 border-t hairline-border transition-colors"
+            >
+              Crear en Mi Espacio
+              <ArrowUpRight class="w-3.5 h-3.5" />
+            </a>
+          </article>
+        ))}
       </div>
     </div>
   </section>
-
-  <CommunityCta />
 </BaseLayout>

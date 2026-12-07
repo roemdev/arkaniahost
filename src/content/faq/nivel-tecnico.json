@@ -1,6 +1,6 @@
 {
-  "question": "¿Hace falta saber Linux o programar para manejar el server?",
-  "answer": "No. Todo se controla desde el panel Pterodactyl: prendes, apagas, cambias de versión, subes mods o ves la consola directo en el navegador. Si te trabas con algún error, nos escribes y te echamos una mano.",
+  "question": "¿Hace falta saber Linux para manejar el servidor?",
+  "answer": "No. Todo se administra desde el panel web: consola, archivos, backups configurables y herramientas integradas para instalar mods, plugins, mundos, ver el mapa o revisar fallos.",
   "category": "general",
   "order": 2,
   "openByDefault": false

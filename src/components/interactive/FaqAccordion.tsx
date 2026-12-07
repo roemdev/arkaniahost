@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 
 export interface FaqEntry {
@@ -18,7 +17,7 @@ const CATEGORY_LABELS: Record<"all" | FaqEntry["category"], string> = {
   all: "Todas",
   general: "General",
   juegos: "Juegos",
-  bots: "Bots de Discord",
+  bots: "Bots",
   soporte: "Soporte",
 };
 
@@ -31,78 +30,57 @@ export default function FaqAccordion({ items }: Props) {
     filter === "all" ? items : items.filter((item) => item.category === filter);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="space-y-6">
-        {/* Filtros de categoría */}
-        <div className="flex flex-wrap justify-center gap-2">
-          {(Object.keys(CATEGORY_LABELS) as ("all" | FaqEntry["category"])[]).map((key) => {
-            const active = filter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilter(key)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                  active
-                    ? "bg-amber-warm/15 text-amber-warm border border-amber-warm/35"
-                    : "bg-white/[0.04] text-ink-muted hover:text-ink-secondary border border-white/[0.06]"
-                }`}
-              >
-                {CATEGORY_LABELS[key]}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Lista de preguntas */}
-        <div className="space-y-3">
-          {visibleItems.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div
-                key={item.id}
-                className={`surface-card rounded-2xl overflow-hidden transition-colors ${
-                  isOpen ? "border-amber-warm/30" : "border-white/[0.08]"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                >
-                  <span className="font-display text-base sm:text-lg font-semibold text-ink-primary">
-                    {item.question}
-                  </span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-ink-muted shrink-0"
-                  >
-                    <ChevronDown className="w-5 h-5" />
-                  </motion.span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-5 pt-0 text-sm sm:text-base text-ink-secondary leading-relaxed border-t border-white/[0.05] mt-1 pt-4">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        {(Object.keys(CATEGORY_LABELS) as ("all" | FaqEntry["category"])[]).map((key) => {
+          const active = filter === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              className={`px-3 py-1 rounded-lg text-xs transition-colors cursor-pointer ${
+                active
+                  ? "bg-bg-elevated text-ink-primary font-medium"
+                  : "text-ink-muted hover:text-ink-secondary"
+              }`}
+            >
+              {CATEGORY_LABELS[key]}
+            </button>
+          );
+        })}
       </div>
-    </MotionConfig>
+
+      <div className="minimal-card rounded-xl divide-y hairline-border overflow-hidden">
+        {visibleItems.map((item) => {
+          const isOpen = openId === item.id;
+          return (
+            <div key={item.id}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpenId(isOpen ? null : item.id)}
+                className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-bg-elevated/40 transition-colors"
+              >
+                <span className="font-display text-sm sm:text-base font-medium text-ink-primary">
+                  {item.question}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-ink-muted shrink-0 transition-transform duration-200 ${
+                    isOpen ? "rotate-180 text-ink-primary" : ""
+                  }`}
+                />
+              </button>
+
+              {isOpen && (
+                <div className="px-5 pb-4 text-sm text-ink-secondary leading-relaxed">
+                  {item.answer}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

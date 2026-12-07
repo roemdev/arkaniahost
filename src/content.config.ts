@@ -13,19 +13,6 @@ const faq = defineCollection({
   }),
 });
 
-const testimonials = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "./src/content/testimonials" }),
-  schema: z.object({
-    name: z.string(),
-    initials: z.string().max(3),
-    community: z.string(),
-    serviceType: z.string(),
-    quote: z.string(),
-    rating: z.number().min(1).max(5),
-    order: z.number(),
-  }),
-});
-
 const legal = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/legal" }),
   schema: z.object({
@@ -35,4 +22,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { faq, testimonials, legal };
+export const collections = { faq, legal };

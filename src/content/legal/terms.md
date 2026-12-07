@@ -1,47 +1,51 @@
 ---
-title: "Términos de Servicio"
-description: "Condiciones claras de uso para los servidores de juegos y bots de Discord alojados en ArkaniaHost."
-updatedAt: "29 de noviembre de 2026"
+title: "Términos de Servicio y Uso Justo"
+description: "Condiciones de uso, regla de inactividad de 7 días y alcance de red para los servicios gratuitos de ArkaniaHost."
+updatedAt: "7 de diciembre de 2026"
 ---
 
-> Al contratar o utilizar cualquier servicio de **ArkaniaHost** ("nosotros", "la Plataforma"), aceptas estos Términos de Servicio. Los redactamos de forma clara y transparente para que sepas exactamente cómo cuidamos tu servidor y nuestra red.
+> Al crear o utilizar cualquier servicio en **ArkaniaHost** ("nosotros", "la Plataforma"), aceptas estos Términos de Servicio. Buscamos explicar de forma clara qué ofrecemos, cuáles son las reglas de uso y qué limitaciones reales existen.
 
 ### 1. Provisión del Servicio y Tu Cuenta
 
-ArkaniaHost ofrece alojamiento especializado para **servidores de juegos multijugador** (Minecraft, Project Zomboid, Rust, Palworld, Valheim, ARK, Terraria, CS2, Garry's Mod, entre otros) y **bots de Discord** (Node.js, Python y Java).
+ArkaniaHost ofrece alojamiento gratuito centrado en **Minecraft (Java y Bedrock)** y compatible con **5 juegos en total** (Minecraft, Palworld, Project Zomboid, Enshrouded y Hytale) con **3 vCores y 6 GB de RAM**, además de **bots de Discord** (Node.js, Python y Java) con **256 MB de RAM**, ubicados en **Pennsylvania, USA**.
 
-Para activar un servicio en **Mi Espacio**, debes proporcionar datos reales y mantener protegidas tus credenciales de acceso tanto a **Mi Espacio** como al **Panel Pterodactyl**.
+Para crear una instancia en **Mi Espacio**, debes usar datos válidos, no crear múltiples cuentas para acaparar recursos y proteger tus credenciales tanto en **Mi Espacio** como en el **Panel**.
 
 ### 2. Uso Aceptable
 
-Los recursos contratados (RAM, CPU, almacenamiento SSD y red) se asignan exclusivamente para ejecutar tu servidor de juego o bot de Discord junto con sus complementos directos.
+Los recursos asignados deben usarse exclusivamente para ejecutar tu servidor de juego o bot de Discord junto con sus complementos legítimos.
 
-No está permitido utilizar nuestros nodos para:
+No está permitido:
 - Distribuir software malicioso, ejecutar minería de criptomonedas o realizar escaneos de red.
-- Iniciar o participar en ataques DDoS o actividades que afecten a otras comunidades.
-- Intentar evadir el aislamiento (sandbox) del contenedor asignado en Pterodactyl.
+- Iniciar o participar en ataques DDoS o actividades que perjudiquen a otros usuarios o terceros.
+- Intentar evadir el aislamiento del contenedor asignado.
+- Acaparar cupos gratuitos mediante cuentas duplicadas.
 - Alojar contenido ilícito o que infrinja derechos de terceros.
 
-> **Nota importante:** Detectar cualquiera de estas prácticas puede implicar la suspensión o terminación inmediata del servicio sin derecho a reembolso ni créditos SLA.
+> Detectar cualquiera de estas prácticas implica la suspensión o eliminación inmediata de la cuenta y sus instancias asociadas.
 
-### 3. Facturación, Renovación y Suspensiones
+### 3. Regla de Inactividad (7 días)
 
-Tus servicios operan mes a mes sin contratos forzosos. Emitimos tu factura con **7 días de anticipación** desde Mi Espacio:
+Para mantener capacidad disponible para comunidades activas, aplicamos una regla directa de inactividad:
 
-| Estado | Días tras el vencimiento | Qué ocurre con tu servicio |
-| :---: | :---: | :--- |
-| **Período de gracia** | Día 1 a 3 | Tu servidor o bot sigue activo mientras completas el pago. |
-| **Suspensión** | Día 4 | El servicio se apaga automáticamente conservando tus archivos. |
-| **Eliminación** | Día 10 | Si no se regulariza el pago, el servicio y sus archivos se eliminan permanentemente. |
+- **Actividad normal:** Mientras el servidor tenga uso o el bot esté activo conforme a su propósito, permanece operativo sin costo.
+- **Inactividad de 7 días:** Si un servidor permanece **1 semana (7 días consecutivos) inactivo**, se elimina de forma automática/administrativa junto con sus archivos para liberar espacio en el nodo.
 
-### 4. Copias de Seguridad y Responsabilidad de Datos
+Te recomendamos descargar periódicamente una copia local de tu mundo o base de datos si planeas dejar de jugar por más de una semana.
 
-Todos los planes incluyen herramientas de **backups automáticos diarios** en Pterodactyl. Aun así, te recomendamos descargar copias locales antes de realizar cambios mayores (como actualizar versiones de juego o instalar modpacks experimentales). ArkaniaHost no se hace responsable por pérdidas derivadas de plugins dañados, mapas corruptos por el usuario o malas configuraciones externas.
+### 4. Copias de Seguridad (Backups)
 
-### 5. Nivel de Servicio (SLA)
+El panel dispone de **backups configurables** por el usuario. La configuración y descarga de copias locales antes de actualizar versiones, mods o plugins es responsabilidad de cada administrador de servidor. ArkaniaHost no se responsabiliza por mundos corruptos por mods incompatibles o borrados derivados de la regla de inactividad.
 
-Las garantías de disponibilidad y condiciones de reembolso se rigen por nuestro [Acuerdo de SLA y Reembolsos](/legal/sla).
+### 5. Protección DDoS y Alcance de Red
 
-### 6. Cambios en estos Términos
+Los nodos ubicados en Pennsylvania, USA **no cuentan con mitigación o protección DDoS dedicada**. En caso de que un servidor reciba un ataque volumétrico o dirigido que afecte la estabilidad del nodo o de otros usuarios, podemos suspender temporalmente o dar de baja la instancia afectada hasta que cese el incidente.
 
-Podemos actualizar estos Términos cuando lancemos nuevos servicios o ajustes operativos. Cualquier cambio relevante se comunicará mediante correo electrónico o nuestra comunidad oficial de Discord.
+### 6. Disponibilidad (SLA)
+
+Los detalles sobre disponibilidad de red e infraestructura se rigen por nuestra página de [Disponibilidad (SLA)](/legal/sla).
+
+### 7. Cambios en estos Términos
+
+Podemos actualizar estos Términos cuando ajustemos capacidades o políticas operativas. Los cambios se comunicarán por correo electrónico o mediante Discord.

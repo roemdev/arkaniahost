@@ -1,6 +1,6 @@
 {
-  "question": "¿Incluyen backups diarios, subdominio y slots libres?",
-  "answer": "Sí. Tienes copia de seguridad automática todos los días, un subdominio gratis para no pasar IPs largas y no bloqueamos la cantidad de slots.",
+  "question": "¿Incluyen backups, subdominio y migración?",
+  "answer": "Sí. Tienes backups configurables en el panel, subdominio gratuito, acceso SFTP y migración asistida si quieres traer tu mundo o bot desde otro host.",
   "category": "juegos",
   "order": 6,
   "openByDefault": false

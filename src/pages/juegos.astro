@@ -1,115 +1,30 @@
 ---
-import { ArrowUpRight, CircleCheck, Gamepad2, MessageCircle } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCatalogGrid from "../components/interactive/GameCatalogGrid";
-import SectionHeader from "../components/sections/SectionHeader.astro";
-import CommunityCta from "../components/sections/CommunityCta.astro";
-import { COMMUNITY_STAGES, SITE } from "../config/site";
+import { SITE } from "../config/site";
 ---
 
 <BaseLayout
-  title="Servidores de Juegos desde $10/mes | ArkaniaHost"
-  description="Aloja Minecraft, Project Zomboid, Rust, Palworld, Valheim, ARK, Terraria, CS2 y Garry's Mod desde $10 USD/mes en Pennsylvania, USA con Pterodactyl."
+  title="Juegos | ArkaniaHost"
+  description="Servidores gratuitos en Pennsylvania centrados en Minecraft y compatibles con Palworld, Project Zomboid, Enshrouded y Hytale."
 >
-  <section class="relative overflow-hidden bg-grid-warm py-16 md:py-20 border-b border-white/[0.06]">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-amber-warm/15 blur-3xl"
-    ></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-6">
-      <span class="inline-flex items-center gap-2 rounded-full bg-amber-warm/15 border border-amber-warm/30 px-3.5 py-1 text-xs font-semibold text-amber-warm">
-        <Gamepad2 class="w-3.5 h-3.5" />
-        Juegos multijugador desde ${SITE.pricing.gamesFrom} USD/mes
-      </span>
-
-      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-ink-primary max-w-3xl mx-auto leading-tight">
-        Servidores listos para <span class="text-gradient-warm">tu próximo juego</span>
-      </h1>
-
-      <p class="text-base sm:text-lg text-ink-secondary max-w-2xl mx-auto leading-relaxed">
-        Escoge el juego que quieres montar y entra directo a <strong class="text-ink-primary">Mi Espacio</strong> para ver los planes por RAM, CPU y almacenamiento.
+  <section class="py-12 sm:py-16 border-b hairline-border">
+    <div class="site-container space-y-3">
+      <p class="font-mono text-xs text-ink-muted">
+        {SITE.freeSpecs.gameVCores} vCores CPU · {SITE.freeSpecs.gameRamGb} GB RAM · {SITE.location}
       </p>
-
-      <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm text-ink-secondary pt-2">
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Backups diarios incluidos
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Subdominio gratis
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Migración asistida sin costo
-        </span>
-        <span class="inline-flex items-center gap-1.5">
-          <CircleCheck class="w-4 h-4 text-mint" />
-          Soporte en &lt; 15 min
-        </span>
-      </div>
+      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink-primary">
+        Juegos disponibles
+      </h1>
+      <p class="text-sm sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
+        Nos enfocamos en Minecraft (Java y Bedrock), y también puedes crear servidores de Palworld, Project Zomboid, Enshrouded y Hytale desde el navegador.
+      </p>
     </div>
   </section>
 
-  <!-- Catálogo filtrable -->
-  <section class="py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <GameCatalogGrid client:load />
+  <section class="py-12 sm:py-16">
+    <div class="site-container">
+      <GameCatalogGrid client:load variant="explorer" showFilters />
     </div>
   </section>
-
-  <!-- Guía rápida de cómo escalar -->
-  <section class="py-16 border-t border-white/[0.06] bg-bg-subtle/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-      <SectionHeader
-        eyebrow="¿Cuánta RAM necesitas?"
-        title="Empieza chico y sube cuando quieras"
-        description="Arrancas con el plan que te alcanza hoy y amplías desde Mi Espacio sin perder tu mundo."
-      />
-
-      <div data-stagger-group class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {COMMUNITY_STAGES.map((stage) => (
-          <div data-stagger-item class="surface-card rounded-2xl p-6 space-y-2">
-            <span class="text-xs font-semibold text-amber-warm">{stage.highlight}</span>
-            <h3 class="font-display text-xl font-bold text-ink-primary">{stage.stage}</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed">{stage.description}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-1">
-          <h3 class="font-display text-xl font-bold text-ink-primary">
-            ¿Buscas otro juego o tienes dudas con un modpack pesado?
-          </h3>
-          <p class="text-sm text-ink-secondary">
-            Cuéntanos cuántos amigos juegan y qué mods quieren usar. Te recomendamos el plan exacto en minutos.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <a
-            href={SITE.urls.discord}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-discord px-4 py-2.5 rounded-xl text-sm inline-flex items-center gap-2"
-          >
-            <MessageCircle class="w-4 h-4" />
-            Preguntar en Discord
-          </a>
-          <a
-            href={SITE.urls.miEspacio}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secondary px-4 py-2.5 rounded-xl text-sm inline-flex items-center gap-1.5"
-          >
-            Ir a Mi Espacio
-            <ArrowUpRight class="w-4 h-4 opacity-70" />
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <CommunityCta />
 </BaseLayout>

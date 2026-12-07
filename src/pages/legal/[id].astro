@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
-import { ArrowLeft, Shield } from "@lucide/astro";
+import { ArrowLeft } from "@lucide/astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
@@ -19,23 +19,22 @@ const { Content } = await render(entry);
   title={`${entry.data.title} | ArkaniaHost`}
   description={entry.data.description ?? `${entry.data.title} de ArkaniaHost.`}
 >
-  <article class="max-w-4xl mx-auto px-4 sm:px-6 py-14 md:py-20 space-y-8">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-6">
     <a
       href="/"
-      class="inline-flex items-center gap-2 text-xs font-medium text-ink-muted hover:text-ink-primary transition-colors"
+      class="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink-primary transition-colors"
     >
       <ArrowLeft class="w-3.5 h-3.5" />
       Volver al inicio
     </a>
 
-    <div class="surface-card rounded-2xl p-6 sm:p-10 space-y-8">
-      <header class="pb-6 border-b border-white/[0.08] space-y-3">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] px-3 py-1 text-xs font-medium text-ink-secondary">
-          <Shield class="w-3.5 h-3.5 text-amber-warm" />
+    <div class="minimal-card rounded-xl p-6 sm:p-8 space-y-6">
+      <header class="pb-5 border-b hairline-border space-y-2">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
           Documentación Legal
-        </span>
+        </p>
 
-        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-ink-primary">
+        <h1 class="font-display text-2xl sm:text-3xl font-semibold text-ink-primary">
           {entry.data.title}
         </h1>
 
@@ -46,7 +45,7 @@ const { Content } = await render(entry);
         )}
       </header>
 
-      <div class="prose prose-invert prose-amber max-w-none prose-headings:font-display prose-a:text-amber-warm hover:prose-a:text-coral">
+      <div class="prose prose-invert max-w-none prose-headings:font-display prose-headings:text-ink-primary prose-p:text-ink-secondary prose-li:text-ink-secondary prose-strong:text-ink-primary prose-a:text-violet-soft hover:prose-a:text-ink-primary">
         <Content />
       </div>
     </div>

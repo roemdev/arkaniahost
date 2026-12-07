@@ -1,195 +1,136 @@
 import { paymenterProductUrl, SITE } from "../config/site";
 
-export type GameCategory = "todos" | "sandbox" | "survival" | "fps";
+export type GameCategory = "todos" | "voxel" | "survival";
+
+export type GameAccent = "emerald" | "cyan" | "rose" | "indigo" | "violet";
 
 export interface GameItem {
   id: string;
+  popularityRank: number;
   name: string;
   shortName: string;
+  editionBadge: string;
   category: Exclude<GameCategory, "todos">;
+  categoryLabel: string;
+  accent: GameAccent;
   paymenterSlug: string;
-  startingPrice: number;
-  badge?: string;
+  specs: string;
   tagline: string;
-  features: string[];
+  highlights: string[];
   recommendedFor: string;
-  accentColor: "amber" | "coral" | "mint" | "indigo";
+  isPrimaryFocus?: boolean;
 }
 
 export interface BotRuntime {
   id: string;
   name: string;
-  badge: string;
   description: string;
-  libraries: string[];
   commandHint: string;
 }
 
 export interface BotUseCase {
-  stage: string;
   title: string;
-  startingPrice: number;
+  ramBadge: string;
   description: string;
   includes: string[];
   paymenterSlug: string;
-  featured?: boolean;
 }
 
 export const GAME_CATEGORIES: { id: GameCategory; label: string }[] = [
-  { id: "todos", label: "Todos" },
-  { id: "sandbox", label: "Sandbox" },
-  { id: "survival", label: "Supervivencia" },
-  { id: "fps", label: "FPS y Comunidad" },
+  { id: "todos", label: "Todos (5)" },
+  { id: "voxel", label: "Construcción y Aventura" },
+  { id: "survival", label: "Supervivencia en grupo" },
 ];
 
+/**
+ * Catálogo ordenado por popularidad:
+ * 1. Minecraft (enfoque principal)
+ * 2. Palworld
+ * 3. Project Zomboid
+ * 4. Enshrouded
+ * 5. Hytale
+ */
 export const GAMES_CATALOG: GameItem[] = [
   {
     id: "minecraft",
+    popularityRank: 1,
     name: "Minecraft Java & Bedrock",
     shortName: "Minecraft",
-    category: "sandbox",
+    editionBadge: "PC, celular y consolas",
+    category: "voxel",
+    categoryLabel: "Construcción y Aventura",
+    accent: "emerald",
     paymenterSlug: "minecraft-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    badge: "Más pedido",
-    tagline: "Desde un survival tranquilo con amigos hasta un server con modpacks o plugins.",
-    features: [
-      "Paper, Purpur, Forge, Fabric y Bedrock en 1 clic",
-      "Subdominio gratis y acceso SFTP completo",
-      "Backups diarios automáticos y slots sin límite",
-    ],
-    recommendedFor: "SMPs, modpacks y networks",
-    accentColor: "amber",
-  },
-  {
-    id: "pz",
-    name: "Project Zomboid",
-    shortName: "Project Zomboid",
-    category: "survival",
-    paymenterSlug: "pz-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    badge: "Co-op",
-    tagline: "Arma tu partida cooperativa con toda tu colección de mods de Steam Workshop.",
-    features: [
-      "Descarga y actualiza mods de Steam Workshop solo",
-      "Fácil de configurar sandbox, loot y whitelist",
-      "SSD rápido para que no trabe al cargar zonas",
-    ],
-    recommendedFor: "Partidas largas y roleplay",
-    accentColor: "coral",
-  },
-  {
-    id: "rust",
-    name: "Rust",
-    shortName: "Rust",
-    category: "survival",
-    paymenterSlug: "rust-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    badge: "Potencia",
-    tagline: "Mapas grandes, wipes rápidos y soporte listo para plugins Oxide / uMod.",
-    features: [
-      "Procesadores Intel rápidos para mantener buen FPS de server",
-      "Compatible con Oxide / uMod y Rust+",
-      "Reinicios programados y backups antes de cada wipe",
-    ],
-    recommendedFor: "Wipes semanales y clanes",
-    accentColor: "coral",
+    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
+    tagline:
+      "Nuestra especialidad. Juega en Java o Bedrock con tus amigos, instala mods o plugins sin complicarte, mira tu mundo en un mapa 3D y detecta fácil si algún mod da problemas.",
+    highlights: ["Mods y plugins fáciles", "Mapa 3D del mundo", "Detector de errores"],
+    recommendedFor: "Supervivencia entre amigos, mods o minijuegos",
+    isPrimaryFocus: true,
   },
   {
     id: "palworld",
+    popularityRank: 2,
     name: "Palworld",
     shortName: "Palworld",
+    editionBadge: "Mundo abierto en grupo",
     category: "survival",
+    categoryLabel: "Supervivencia en grupo",
+    accent: "cyan",
     paymenterSlug: "palworld-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    badge: "Popular",
-    tagline: "Deja el mundo abierto 24/7 para que cualquiera del grupo entre cuando pueda.",
-    features: [
-      "Ajusta tasas, XP y captura directo desde el panel",
-      "Reinicios automáticos para mantener estable la RAM",
-      "Si ya tenías partida local, te ayudamos a subirla",
-    ],
-    recommendedFor: "Partidas 24/7 en grupo",
-    accentColor: "mint",
+    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
+    tagline:
+      "Tu mundo abierto encendido las 24 horas para capturar Pals y construir bases, sin depender de que el dueño de la partida tenga su PC prendido.",
+    highlights: ["Siempre abierto 24/7", "Ajustes fáciles desde la web", "Copias de seguridad"],
+    recommendedFor: "Grupos de 2 a 8 jugadores",
   },
   {
-    id: "valheim",
-    name: "Valheim",
-    shortName: "Valheim",
+    id: "pz",
+    popularityRank: 3,
+    name: "Project Zomboid",
+    shortName: "Project Zomboid",
+    editionBadge: "Supervivencia zombie",
     category: "survival",
-    paymenterSlug: "valheim-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    tagline: "Juega sin esperar a que el dueño del mundo prenda su PC para abrir la partida.",
-    features: [
-      "Soporta Vanilla, Valheim Plus y BepInEx",
-      "Pasa tu mundo local de Steam al server en minutos",
-      "Backups diarios por si algún mod falla",
-    ],
-    recommendedFor: "Grupos de 4 a 15 jugadores",
-    accentColor: "amber",
+    categoryLabel: "Supervivencia en grupo",
+    accent: "rose",
+    paymenterSlug: "pz-hosting",
+    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
+    tagline:
+      "Añade mods de Steam en pocos clics, cambia las reglas de la partida a tu gusto y controla quién puede entrar con lista privada de jugadores.",
+    highlights: ["Mods de Steam en 1 clic", "Lista privada de amigos", "Reglas a tu medida"],
+    recommendedFor: "Partidas largas con amigos",
   },
   {
-    id: "ark",
-    name: "ARK: Survival",
-    shortName: "ARK",
+    id: "enshrouded",
+    popularityRank: 4,
+    name: "Enshrouded",
+    shortName: "Enshrouded",
+    editionBadge: "RPG de aventura",
     category: "survival",
-    paymenterSlug: "ark-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    tagline: "Sube tus mapas, configura rates y mete mods desde el panel sin complicarte.",
-    features: [
-      "Gestión de mods directo desde Pterodactyl",
-      "Soporte para varios mapas y clusters",
-      "SSD rápido para cargas pesadas de mapa",
-    ],
-    recommendedFor: "Tribus PvE y PvP",
-    accentColor: "mint",
+    categoryLabel: "Supervivencia en grupo",
+    accent: "indigo",
+    paymenterSlug: "enshrouded-hosting",
+    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
+    tagline:
+      "Un mundo compartido que sigue disponible para todo tu escuadrón. Si ya empezaste una partida en tu PC, puedes subirla para seguirla aquí.",
+    highlights: ["Sube tu partida guardada", "Avance compartido", "Copias de seguridad"],
+    recommendedFor: "Escuadrones de 4 a 8 jugadores",
   },
   {
-    id: "terraria",
-    name: "Terraria",
-    shortName: "Terraria",
-    category: "sandbox",
-    paymenterSlug: "terraria-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    tagline: "Mundos clásicos o llenos de contenido con tModLoader y TShock listos para entrar.",
-    features: [
-      "Vanilla, TShock y tModLoader disponibles",
-      "Corre bien Calamity, Thorium y packs pesados",
-      "Activación al instante desde Mi Espacio",
-    ],
-    recommendedFor: "Partidas co-op con o sin mods",
-    accentColor: "indigo",
-  },
-  {
-    id: "cs2",
-    name: "Counter-Strike 2",
-    shortName: "CS2",
-    category: "fps",
-    paymenterSlug: "cs2-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    tagline: "Para scrims, retakes o tu propio servidor comunitario con buena ruta a América.",
-    features: [
-      "Ubicado en Pennsylvania, USA",
-      "Soporte para CounterStrikeSharp, Metamod y Workshop",
-      "Consola en tiempo real y acceso SFTP",
-    ],
-    recommendedFor: "Scrims, retakes y mix",
-    accentColor: "amber",
-  },
-  {
-    id: "gmod",
-    name: "Garry's Mod",
-    shortName: "Garry's Mod",
-    category: "fps",
-    paymenterSlug: "gmod-hosting",
-    startingPrice: SITE.pricing.gamesFrom,
-    tagline: "TTT, DarkRP, Prop Hunt o sandbox puro cargando tu colección de Workshop.",
-    features: [
-      "Enlaza colecciones de Steam Workshop en un paso",
-      "FastDL y gestión rápida de addons",
-      "Subdominio incluido y soporte si algo tira error",
-    ],
-    recommendedFor: "Minijuegos y roleplay",
-    accentColor: "indigo",
+    id: "hytale",
+    popularityRank: 5,
+    name: "Hytale",
+    shortName: "Hytale",
+    editionBadge: "Aventura y mods",
+    category: "voxel",
+    categoryLabel: "Construcción y Aventura",
+    accent: "violet",
+    paymenterSlug: "hytale-hosting",
+    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
+    tagline:
+      "Espacio preparado para mundos de aventura cooperativa, mapas personalizados y mods, manejado por completo desde una página web muy fácil.",
+    highlights: ["Listo para mods y mundos", "Dirección fácil de compartir", "Control desde el navegador"],
+    recommendedFor: "Grupos de aventura y comunidad",
   },
 ];
 
@@ -197,71 +138,43 @@ export const BOT_RUNTIMES: BotRuntime[] = [
   {
     id: "nodejs",
     name: "Node.js",
-    badge: "JS / TypeScript",
-    description:
-      "Sube tu proyecto, instala paquetes automático y corre Discord.js o Sapphire las 24 horas.",
-    libraries: ["discord.js", "Sapphire", "TypeScript / tsx", "SQLite / Prisma"],
-    commandHint: "pnpm start · Node 20 / 22 LTS",
+    description: "Ideal para la mayoría de bots modernos de Discord. Subes tus archivos desde la web y listo.",
+    commandHint: "JavaScript / TypeScript",
   },
   {
     id: "python",
     name: "Python",
-    badge: "Pycord / discord.py",
-    description:
-      "Para bots de moderación, utilidades, tickets o integraciones con APIs usando requirements.txt.",
-    libraries: ["discord.py", "Pycord", "Nextcord", "requirements.txt"],
-    commandHint: "python bot.py · Python 3.11 / 3.12",
+    description: "Perfecto para bots hechos en Python. Instala tus librerías automáticamente al encender.",
+    commandHint: "Python 3",
   },
   {
     id: "java",
     name: "Java",
-    badge: "JDA / Lavaplayer",
-    description:
-      "Buena estabilidad para bots en JAR compilado, bots de música o puentes con Minecraft.",
-    libraries: ["JDA", "Javacord", "FatJar / Gradle", "Lavalink client"],
-    commandHint: "java -jar bot.jar · Java 17 / 21",
+    description: "Excelente para bots compilados o conectados directamente al chat de tu servidor de Minecraft.",
+    commandHint: "Archivos .jar",
   },
 ];
 
 export const BOT_USE_CASES: BotUseCase[] = [
   {
-    stage: "Chispa Bot",
-    title: "Bot personal o de amigos",
-    startingPrice: SITE.pricing.botsFrom,
-    description:
-      "Para dejar tu bot prendido 24/7 sin tener que dejar tu PC encendida ni sufrir apagones.",
-    includes: [
-      "Online 24/7 sin pausas por inactividad",
-      "Node.js, Python o Java listos en el panel",
-      "Consola en vivo, gestor web y SFTP",
-    ],
+    title: "Bot sencillo 24/7",
+    ramBadge: "256 MB RAM",
+    description: "Para mensajes de bienvenida, comandos básicos, roles o avisos en tu servidor.",
+    includes: ["256 MB de RAM", "Node.js, Python o Java", "Control desde el navegador"],
     paymenterSlug: "discord-bots",
   },
   {
-    stage: "Gremio Bot",
-    title: "Moderación y utilidades",
-    startingPrice: SITE.pricing.botsFrom,
-    featured: true,
-    description:
-      "Ideal si maneja tickets, niveles, economía o conecta tu Discord con tu servidor de juego.",
-    includes: [
-      "Backups diarios automáticos de tus archivos y DB",
-      "Se reinicia solo si el proceso llega a caerse",
-      "Ayuda directa en menos de 15 min si algo falla",
-    ],
+    title: "Moderación y tickets",
+    ramBadge: "256 MB RAM",
+    description: "Suficiente para automatizar moderación, tickets de ayuda y comandos de tu comunidad.",
+    includes: ["256 MB de RAM", "Copias de seguridad", "Se reinicia solo si se cierra"],
     paymenterSlug: "discord-bots",
   },
   {
-    stage: "Aldea Bot",
-    title: "Bots grandes o multi-server",
-    startingPrice: SITE.pricing.botsFrom,
-    description:
-      "Más memoria y CPU para bots que están en muchos servidores o procesan bastante tráfico.",
-    includes: [
-      "Recursos dedicados sin límites raros",
-      "Migración gratis si vienes de otro host o VPS",
-      "Sube de plan cuando quieras desde Mi Espacio",
-    ],
+    title: "Conectado a tu juego",
+    ramBadge: "256 MB RAM",
+    description: "En el mismo lugar que tu servidor de Minecraft para conectar el chat con Discord.",
+    includes: ["Te ayudamos a pasarlo", "Ayuda en menos de 15 min", "Activación rápida"],
     paymenterSlug: "discord-bots",
   },
 ];

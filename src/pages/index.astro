@@ -1,31 +1,12 @@
 ---
 import { getCollection } from "astro:content";
-import { getImage } from "astro:assets";
-import {
-  ArrowRight,
-  Clock,
-  Gamepad2,
-  HeartHandshake,
-  MapPin,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  WandSparkles,
-} from "@lucide/astro";
-import panelImg from "../assets/panel.png";
+import { ArrowRight, ArrowUpRight, Check, Minus } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroEcosystemSwitcher from "../components/interactive/HeroEcosystemSwitcher";
 import GameCatalogGrid from "../components/interactive/GameCatalogGrid";
-import PanelShowcase from "../components/interactive/PanelShowcase";
 import LatencyTester from "../components/interactive/LatencyTester";
 import FaqAccordion from "../components/interactive/FaqAccordion";
-import SectionHeader from "../components/sections/SectionHeader.astro";
-import DiscordBotsBand from "../components/sections/DiscordBotsBand.astro";
-import CommunityCta from "../components/sections/CommunityCta.astro";
-import { COMMUNITY_STAGES, INFRASTRUCTURE_PILLARS, SITE } from "../config/site";
-
-const optimizedPanel = await getImage({ src: panelImg, format: "webp", width: 1200 });
+import { BOT_RUNTIMES } from "../data/catalog";
+import { SERVICE_REAL_FACTS, SITE, paymenterProductUrl } from "../config/site";
 
 const faqEntries = (await getCollection("faq"))
   .sort((a, b) => a.data.order - b.data.order)
@@ -36,281 +17,227 @@ const faqEntries = (await getCollection("faq"))
     category: entry.data.category,
     openByDefault: entry.data.openByDefault,
   }));
-
-const testimonials = (await getCollection("testimonials")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-
-const pillarIcons = {
-  hardware: Server,
-  panel: WandSparkles,
-  soporte: HeartHandshake,
-  extras: ShieldCheck,
-} as const;
 ---
 
 <BaseLayout
   title={`${SITE.name} | ${SITE.tagline}`}
   description={SITE.description}
 >
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-grid-warm pt-14 pb-20 md:pt-20 md:pb-24">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-amber-warm/15 blur-3xl"
-    ></div>
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-indigo-discord/15 blur-3xl"
-    ></div>
+  <!-- 1. HERO -->
+  <section class="border-b hairline-border py-16 sm:py-20 lg:py-24">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="font-mono text-xs text-ink-muted">
+          {SITE.location} · {SITE.freeSpecs.gameVCores} vCores CPU · {SITE.freeSpecs.gameRamGb} GB RAM
+        </p>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Copy principal -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 rounded-full bg-amber-warm/15 border border-amber-warm/30 px-3.5 py-1.5 text-xs font-semibold text-amber-warm">
-            <Sparkles class="w-3.5 h-3.5" />
-            {SITE.tagline}
-          </div>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-primary leading-[1.08]">
+          Servidores gratuitos para Minecraft y tus mundos en grupo.
+        </h1>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink-primary leading-[1.08]">
-            Tus juegos, tus bots, <span class="text-gradient-warm">tu comunidad.</span>
-          </h1>
+        <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
+          Enfocados en Minecraft, y compatibles con Palworld, Project Zomboid, Enshrouded, Hytale y bots de Discord 24/7. Sin pagar nada y con soporte directo en menos de 15 minutos.
+        </p>
 
-          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
-            Levanta el server para jugar con tus amigos o deja tu bot de Discord prendido 24/7. Panel sencillo, buenos precios y soporte real en menos de 15 minutos.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="/juegos"
-              class="btn-primary px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
-            >
-              <Gamepad2 class="w-4 h-4" />
-              Servidores desde ${SITE.pricing.gamesFrom}/mes
-            </a>
-            <a
-              href="/bots"
-              class="btn-discord px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2"
-            >
-              Bots Discord desde ${SITE.pricing.botsFrom}/mes
-            </a>
-          </div>
-
-          <!-- Señales de confianza -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/[0.08] text-xs text-ink-secondary">
-            <div class="flex items-center gap-2">
-              <Clock class="w-4 h-4 text-mint shrink-0" />
-              <span>Soporte humano &lt; 15 min</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <MapPin class="w-4 h-4 text-amber-warm shrink-0" />
-              <span>Nodos en {SITE.location}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <ShieldCheck class="w-4 h-4 text-coral shrink-0" />
-              <span>Migración gratis asistida</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Isla interactiva derecha -->
-        <div class="lg:col-span-6">
-          <HeroEcosystemSwitcher client:load />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ETAPAS DE UNA COMUNIDAD -->
-  <section class="py-16 border-t border-white/[0.06] bg-bg-subtle/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-      <SectionHeader
-        eyebrow="Escala a tu ritmo"
-        title="Planes según el tamaño de tu grupo"
-        description="Empieza con lo justo para jugar hoy y sube cuando se sume más gente."
-      />
-
-      <div data-stagger-group class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {COMMUNITY_STAGES.map((item, idx) => (
-          <div
-            data-stagger-item
-            class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col justify-between"
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={SITE.urls.miEspacio}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-1.5"
           >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-xs text-ink-muted">0{idx + 1}</span>
-                <span class="rounded-full bg-amber-warm/10 border border-amber-warm/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-warm">
-                  {item.highlight}
-                </span>
-              </div>
-              <h3 class="font-display text-2xl font-bold text-ink-primary mb-1">
-                {item.stage}
-              </h3>
-              <p class="text-xs font-medium text-coral mb-3">{item.subtitle}</p>
-              <p class="text-sm text-ink-secondary leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-          </div>
-        ))}
+            Crear servidor gratis
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+
+          <a
+            href="#juegos"
+            class="btn-secondary px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-1.5"
+          >
+            Ver juegos
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
       </div>
+
+      <dl class="lg:col-span-5 grid grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
+          <dt class="text-xs text-ink-muted">Juegos</dt>
+          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+            3 vCores · 6 GB
+          </dd>
+          <p class="text-xs text-ink-secondary">CPU y RAM gratis</p>
+        </div>
+
+        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
+          <dt class="text-xs text-ink-muted">Bots de Discord</dt>
+          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+            {SITE.freeSpecs.botRamRange} RAM
+          </dd>
+          <p class="text-xs text-ink-secondary">Activos las 24 h</p>
+        </div>
+
+        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
+          <dt class="text-xs text-ink-muted">Soporte directo</dt>
+          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+            {SITE.supportResponseSla}
+          </dd>
+          <p class="text-xs text-ink-secondary">Tickets y Discord</p>
+        </div>
+
+        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
+          <dt class="text-xs text-ink-muted">Disponibilidad</dt>
+          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+            {SITE.uptimeGuarantee}
+          </dd>
+          <p class="text-xs text-ink-secondary">Pennsylvania, USA</p>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- CATÁLOGO DE JUEGOS -->
-  <section id="juegos" class="py-20 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <SectionHeader
-          eyebrow="Juegos Multijugador"
-          title="Elige tu juego y empieza en minutos"
-          description="Todos los servidores de juegos parten desde $10 USD/mes. Al hacer clic vas directo a Mi Espacio para ver los planes de cada juego."
-          align="left"
-        />
+  <!-- 2. JUEGOS -->
+  <section id="juegos" class="py-14 sm:py-16 lg:py-20 border-b hairline-border">
+    <div class="site-container space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-primary">
+            Juegos disponibles
+          </h2>
+          <p class="text-sm text-ink-secondary">
+            Cada servidor gratuito incluye {SITE.freeSpecs.gameVCores} vCores de CPU, {SITE.freeSpecs.gameRamGb} GB de RAM y copias de seguridad.
+          </p>
+        </div>
+
         <a
           href="/juegos"
-          class="btn-secondary px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2 shrink-0 self-start md:self-end"
+          class="text-xs text-ink-secondary hover:text-ink-primary transition-colors inline-flex items-center gap-1 shrink-0"
         >
-          Ver los 9 juegos y filtrar
-          <ArrowRight class="w-4 h-4" />
+          Ver catálogo completo
+          <ArrowRight class="w-3.5 h-3.5" />
         </a>
       </div>
 
-      <GameCatalogGrid client:visible limit={6} showFilters={false} />
+      <GameCatalogGrid client:visible variant="bento" showFilters={false} />
     </div>
   </section>
 
-  <!-- BOTS DE DISCORD -->
-  <DiscordBotsBand />
+  <!-- 3. BOTS DE DISCORD -->
+  <section class="py-14 sm:py-16 lg:py-20 border-b hairline-border bg-bg-subtle">
+    <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <p class="font-mono text-xs text-ink-muted">
+          Bots de Discord 24/7 · {SITE.freeSpecs.botRamRange} RAM
+        </p>
 
-  <!-- PANEL PTERODACTYL -->
-  <section class="py-20 border-t border-white/[0.06] bg-bg-subtle/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <SectionHeader
-        eyebrow="Panel Pterodactyl"
-        title="Fácil de manejar desde el día uno"
-        description="Todo lo que necesitas para instalar mods, ver errores en consola y respaldar tu mundo sin complicarte."
-      />
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-primary">
+          Tu bot encendido todo el día, sin costo
+        </h2>
 
-      <PanelShowcase client:visible panelImageSrc={optimizedPanel.src} />
-    </div>
-  </section>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+          Mantén tu bot funcionando las 24 horas con {SITE.freeSpecs.botRamRange} de RAM sin usar tu computadora. Compatible con Node.js, Python y Java para moderación, tickets o conectar el chat con Minecraft.
+        </p>
 
-  <!-- PILARES DE INFRAESTRUCTURA Y CALIDAD HUMANA -->
-  <section class="py-20 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <SectionHeader
-        eyebrow="Por qué elegirnos"
-        title="Buen hardware y soporte que sí responde"
-        description="Servidores dedicados en Pennsylvania y un equipo cercano que contesta rápido cuando necesitas ayuda."
-        accent="mint"
-      />
-
-      <div data-stagger-group class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {INFRASTRUCTURE_PILLARS.map((pillar) => {
-          const Icon = pillarIcons[pillar.id as keyof typeof pillarIcons] ?? Server;
-          const badgeColors =
-            pillar.accent === "mint"
-              ? "bg-mint/10 text-mint border-mint/25"
-              : pillar.accent === "indigo"
-                ? "bg-indigo-discord/15 text-indigo-300 border-indigo-discord/30"
-                : pillar.accent === "coral"
-                  ? "bg-coral/15 text-coral border-coral/30"
-                  : "bg-amber-warm/15 text-amber-warm border-amber-warm/30";
-
-          return (
-            <div data-stagger-item class="surface-card rounded-2xl p-6 sm:p-8 flex gap-5">
-              <div class={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${badgeColors}`}>
-                <Icon class="w-6 h-6" />
-              </div>
-              <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <h3 class="font-display text-xl font-bold text-ink-primary">
-                    {pillar.title}
-                  </h3>
-                  <span class={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badgeColors}`}>
-                    {pillar.metric}
-                  </span>
-                </div>
-                <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <!-- MEDIDOR DE PING REAL -->
-  <section id="ping" class="py-20 border-t border-white/[0.06] bg-bg-subtle/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <LatencyTester
-        client:visible
-        wsEndpoint={SITE.pingWsEndpoint}
-        nodeLabel={SITE.pingNodeLabel}
-      />
-    </div>
-  </section>
-
-  <!-- TESTIMONIOS -->
-  <section class="py-20 border-t border-white/[0.06]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-      <SectionHeader
-        eyebrow="Opiniones"
-        title="Lo que dicen quienes ya alojan aquí"
-      />
-
-      <div data-stagger-group class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {testimonials.map((t) => (
-          <blockquote
-            data-stagger-item
-            class="surface-card rounded-2xl p-6 flex flex-col justify-between space-y-6"
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a
+            href={paymenterProductUrl("discord-bots")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
           >
-            <div class="space-y-4">
-              <div class="flex items-center gap-1 text-amber-warm">
-                {Array.from({ length: Math.round(t.data.rating) }).map(() => (
-                  <Star class="w-4 h-4 fill-amber-warm" />
-                ))}
-              </div>
-              <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
-                “{t.data.quote}”
-              </p>
-            </div>
+            Crear bot
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="/bots"
+            class="btn-secondary px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
+          >
+            Ver detalles
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
 
-            <footer class="flex items-center gap-3 pt-4 border-t border-white/[0.06]">
-              <div class="w-10 h-10 rounded-full bg-amber-warm/15 border border-amber-warm/30 flex items-center justify-center font-display text-sm font-bold text-amber-warm shrink-0">
-                {t.data.initials}
-              </div>
-              <div>
-                <div class="font-display text-sm font-bold text-ink-primary">
-                  {t.data.name}
-                </div>
-                <div class="text-xs text-ink-muted">
-                  {t.data.community} · {t.data.serviceType}
-                </div>
-              </div>
-            </footer>
-          </blockquote>
+      <div class="lg:col-span-6 minimal-card rounded-xl divide-y hairline-border">
+        {BOT_RUNTIMES.map((rt) => (
+          <div class="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
+            <div class="space-y-1">
+              <p class="font-display text-sm font-semibold text-ink-primary">{rt.name}</p>
+              <p class="text-xs text-ink-secondary leading-relaxed">{rt.description}</p>
+            </div>
+            <span class="font-mono text-[11px] text-ink-muted shrink-0">
+              {rt.commandHint}
+            </span>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="py-20 border-t border-white/[0.06] bg-bg-subtle/40">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
-      <SectionHeader
-        eyebrow="Dudas rápidas"
-        title="Preguntas frecuentes"
-      />
+  <!-- 4. CONEXIÓN + CONDICIONES -->
+  <section class="py-14 sm:py-16 lg:py-20 border-b hairline-border">
+    <div class="site-container space-y-6 sm:space-y-8">
+      <div id="ping">
+        <LatencyTester
+          client:visible
+          wsEndpoint={SITE.pingWsEndpoint}
+          nodeLabel={SITE.pingNodeLabel}
+        />
+      </div>
 
-      <FaqAccordion client:visible items={faqEntries} />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+        <div class="bg-bg-surface p-6 sm:p-7 space-y-4">
+          <h2 class="font-display text-base font-semibold text-ink-primary">
+            Qué incluye
+          </h2>
+
+          <ul class="space-y-2.5 text-sm text-ink-secondary">
+            {SERVICE_REAL_FACTS.included.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-bg-surface p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <h2 class="font-display text-base font-semibold text-ink-primary">
+              Condiciones del servicio
+            </h2>
+
+            <ul class="space-y-2.5 text-sm text-ink-secondary">
+              {SERVICE_REAL_FACTS.conditions.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Minus class="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t hairline-border flex flex-wrap items-center gap-4 text-xs text-ink-muted">
+            <a href="/legal/terms" class="hover:text-ink-primary transition-colors">
+              Términos
+            </a>
+            <a href="/legal/sla" class="hover:text-ink-primary transition-colors">
+              SLA
+            </a>
+            <a href="/nosotros" class="hover:text-ink-primary transition-colors">
+              Nosotros
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- CTA FINAL -->
-  <CommunityCta />
+  <!-- 5. FAQ -->
+  <section id="faq" class="py-14 sm:py-16 lg:py-20 bg-bg-subtle">
+    <div class="site-container space-y-6">
+      <h2 class="font-display text-2xl font-semibold text-ink-primary">Preguntas frecuentes</h2>
+      <FaqAccordion client:visible items={faqEntries} />
+    </div>
+  </section>
 </BaseLayout>

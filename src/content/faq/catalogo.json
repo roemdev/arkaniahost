@@ -1,6 +1,6 @@
 {
-  "question": "¿Qué juegos y servicios puedo alojar?",
-  "answer": "Alojamos Minecraft (Java y Bedrock), Project Zomboid, Rust, Palworld, Valheim, ARK, Terraria, CS2 y Garry's Mod desde $10 USD/mes, además de bots de Discord en Node.js, Python y Java desde $2 USD/mes.",
+  "question": "¿Qué juegos y recursos ofrecen?",
+  "answer": "Nuestro enfoque principal es Minecraft (Java y Bedrock), y además incluimos Palworld, Project Zomboid, Enshrouded y Hytale con 3 vCores de CPU y 6 GB de RAM cada uno, junto a bots de Discord 24/7 con 256 MB de RAM.",
   "category": "general",
   "order": 1,
   "openByDefault": true

@@ -1,6 +1,6 @@
 {
-  "question": "¿Puedo cancelar cuando quiera?",
-  "answer": "Sí. Pagas mes a mes sin contratos ni permanencia. Si cancelas desde Mi Espacio, el servidor sigue prendido hasta que termine el mes que ya pagaste.",
+  "question": "¿Qué pasa si dejo de usar mi servidor?",
+  "answer": "Si un servidor permanece inactivo durante 7 días consecutivos (1 semana), lo eliminamos para liberar recursos. Mientras tenga actividad, sigue funcionando sin costo.",
   "category": "general",
   "order": 7,
   "openByDefault": false

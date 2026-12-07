@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import {
+  FREE_GAMES_URL,
   GAME_CATEGORIES,
   GAMES_CATALOG,
-  getGameCheckoutUrl,
   type GameCategory,
   type GameItem,
 } from "../../data/catalog";
@@ -21,7 +21,7 @@ function HairlineGameCell({ game }: { game: GameItem }) {
           <h3 className="font-display text-lg sm:text-xl font-semibold text-ink-primary">
             {game.name}
           </h3>
-          <p className="font-mono text-xs text-ink-muted">{game.specs}</p>
+          <p className="font-mono text-xs text-ink-muted">{game.editionBadge}</p>
         </div>
 
         <p className="text-sm text-ink-secondary leading-relaxed">
@@ -33,12 +33,12 @@ function HairlineGameCell({ game }: { game: GameItem }) {
         <span className="text-ink-muted">{game.recommendedFor}</span>
 
         <a
-          href={getGameCheckoutUrl(game.paymenterSlug)}
+          href={FREE_GAMES_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-ink-primary hover:text-violet-soft font-medium inline-flex items-center gap-1 shrink-0 transition-colors"
         >
-          Crear
+          Empezar gratis
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -85,7 +85,7 @@ export default function GameCatalogGrid({
                 {minecraft.name}
               </h3>
               <p className="font-mono text-xs text-violet-soft">
-                {minecraft.specs}
+                {minecraft.editionBadge}
               </p>
             </div>
 
@@ -99,7 +99,7 @@ export default function GameCatalogGrid({
           </div>
 
           <a
-            href={getGameCheckoutUrl(minecraft.paymenterSlug)}
+            href={FREE_GAMES_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary px-5 py-2.5 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shrink-0 self-start lg:self-center"

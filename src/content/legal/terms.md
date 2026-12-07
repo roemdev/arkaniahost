@@ -8,7 +8,7 @@ updatedAt: "7 de diciembre de 2026"
 
 ### 1. Provisión del Servicio y Tu Cuenta
 
-ArkaniaHost ofrece alojamiento gratuito centrado en **Minecraft (Java y Bedrock)** y compatible con **5 juegos en total** (Minecraft, Palworld, Project Zomboid, Enshrouded y Hytale) con **3 vCores y 6 GB de RAM**, además de **bots de Discord** (Node.js, Python y Java) con **256 MB de RAM**, ubicados en **Pennsylvania, USA**.
+ArkaniaHost ofrece alojamiento en **Pennsylvania, USA** centrado en **Minecraft (Java y Bedrock)** y compatible con **5 juegos** (Minecraft, Palworld, Project Zomboid, Enshrouded e Hytale): un **plan gratuito** (`2 vCores`, `6 GB RAM`, `60 GB` de almacenamiento) y un **plan premium** en nodo exclusivo (`3 vCores`, `9 GB RAM`, `120 GB` de almacenamiento), además de **bots de Discord** (Node.js, Python y Java) con **256 MB de RAM**.
 
 Para crear una instancia en **Mi Espacio**, debes usar datos válidos, no crear múltiples cuentas para acaparar recursos y proteger tus credenciales tanto en **Mi Espacio** como en el **Panel**.
 
@@ -25,12 +25,12 @@ No está permitido:
 
 > Detectar cualquiera de estas prácticas implica la suspensión o eliminación inmediata de la cuenta y sus instancias asociadas.
 
-### 3. Regla de Inactividad (7 días)
+### 3. Regla de Inactividad en el Plan Gratuito (7 días)
 
-Para mantener capacidad disponible para comunidades activas, aplicamos una regla directa de inactividad:
+Para mantener capacidad disponible para comunidades activas en el nodo gratuito, aplicamos una regla directa de inactividad (no aplicable al plan Premium mientras se mantenga activo):
 
-- **Actividad normal:** Mientras el servidor tenga uso o el bot esté activo conforme a su propósito, permanece operativo sin costo.
-- **Inactividad de 7 días:** Si un servidor permanece **1 semana (7 días consecutivos) inactivo**, se elimina de forma automática/administrativa junto con sus archivos para liberar espacio en el nodo.
+- **Actividad normal:** Mientras el servidor gratuito tenga uso o el bot esté activo conforme a su propósito, permanece operativo sin costo.
+- **Inactividad de 7 días:** Si un servidor gratuito permanece **1 semana (7 días consecutivos) inactivo**, se elimina de forma automática/administrativa junto con sus archivos para liberar espacio en el nodo.
 
 Te recomendamos descargar periódicamente una copia local de tu mundo o base de datos si planeas dejar de jugar por más de una semana.
 

@@ -13,8 +13,6 @@ export interface GameItem {
   category: Exclude<GameCategory, "todos">;
   categoryLabel: string;
   accent: GameAccent;
-  paymenterSlug: string;
-  specs: string;
   tagline: string;
   highlights: string[];
   recommendedFor: string;
@@ -33,7 +31,6 @@ export interface BotUseCase {
   ramBadge: string;
   description: string;
   includes: string[];
-  paymenterSlug: string;
 }
 
 export const GAME_CATEGORIES: { id: GameCategory; label: string }[] = [
@@ -49,6 +46,9 @@ export const GAME_CATEGORIES: { id: GameCategory; label: string }[] = [
  * 3. Project Zomboid
  * 4. Enshrouded
  * 5. Hytale
+ *
+ * Todos los juegos gratuitos se despliegan desde un único producto
+ * (`SITE.slugs.freeGames`) y se eligen directamente en el panel.
  */
 export const GAMES_CATALOG: GameItem[] = [
   {
@@ -60,8 +60,6 @@ export const GAMES_CATALOG: GameItem[] = [
     category: "voxel",
     categoryLabel: "Construcción y Aventura",
     accent: "emerald",
-    paymenterSlug: "minecraft-hosting",
-    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
     tagline:
       "Nuestra especialidad. Juega en Java o Bedrock con tus amigos, instala mods o plugins sin complicarte, mira tu mundo en un mapa 3D y detecta fácil si algún mod da problemas.",
     highlights: ["Mods y plugins fáciles", "Mapa 3D del mundo", "Detector de errores"],
@@ -77,8 +75,6 @@ export const GAMES_CATALOG: GameItem[] = [
     category: "survival",
     categoryLabel: "Supervivencia en grupo",
     accent: "cyan",
-    paymenterSlug: "palworld-hosting",
-    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
     tagline:
       "Tu mundo abierto encendido las 24 horas para capturar Pals y construir bases, sin depender de que el dueño de la partida tenga su PC prendido.",
     highlights: ["Siempre abierto 24/7", "Ajustes fáciles desde la web", "Copias de seguridad"],
@@ -93,8 +89,6 @@ export const GAMES_CATALOG: GameItem[] = [
     category: "survival",
     categoryLabel: "Supervivencia en grupo",
     accent: "rose",
-    paymenterSlug: "pz-hosting",
-    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
     tagline:
       "Añade mods de Steam en pocos clics, cambia las reglas de la partida a tu gusto y controla quién puede entrar con lista privada de jugadores.",
     highlights: ["Mods de Steam en 1 clic", "Lista privada de amigos", "Reglas a tu medida"],
@@ -109,8 +103,6 @@ export const GAMES_CATALOG: GameItem[] = [
     category: "survival",
     categoryLabel: "Supervivencia en grupo",
     accent: "indigo",
-    paymenterSlug: "enshrouded-hosting",
-    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
     tagline:
       "Un mundo compartido que sigue disponible para todo tu escuadrón. Si ya empezaste una partida en tu PC, puedes subirla para seguirla aquí.",
     highlights: ["Sube tu partida guardada", "Avance compartido", "Copias de seguridad"],
@@ -125,8 +117,6 @@ export const GAMES_CATALOG: GameItem[] = [
     category: "voxel",
     categoryLabel: "Construcción y Aventura",
     accent: "violet",
-    paymenterSlug: "hytale-hosting",
-    specs: `${SITE.freeSpecs.gameVCores} vCores CPU · ${SITE.freeSpecs.gameRamGb} GB RAM`,
     tagline:
       "Espacio preparado para mundos de aventura cooperativa, mapas personalizados y mods, manejado por completo desde una página web muy fácil.",
     highlights: ["Listo para mods y mundos", "Dirección fácil de compartir", "Control desde el navegador"],
@@ -158,27 +148,24 @@ export const BOT_RUNTIMES: BotRuntime[] = [
 export const BOT_USE_CASES: BotUseCase[] = [
   {
     title: "Bot sencillo 24/7",
-    ramBadge: "256 MB RAM",
+    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
     description: "Para mensajes de bienvenida, comandos básicos, roles o avisos en tu servidor.",
-    includes: ["256 MB de RAM", "Node.js, Python o Java", "Control desde el navegador"],
-    paymenterSlug: "discord-bots",
+    includes: [`${SITE.freeSpecs.botRamRange} de RAM`, "Node.js, Python o Java", "Control desde el navegador"],
   },
   {
     title: "Moderación y tickets",
-    ramBadge: "256 MB RAM",
+    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
     description: "Suficiente para automatizar moderación, tickets de ayuda y comandos de tu comunidad.",
-    includes: ["256 MB de RAM", "Copias de seguridad", "Se reinicia solo si se cierra"],
-    paymenterSlug: "discord-bots",
+    includes: [`${SITE.freeSpecs.botRamRange} de RAM`, "Copias de seguridad", "Se reinicia solo si se cierra"],
   },
   {
     title: "Conectado a tu juego",
-    ramBadge: "256 MB RAM",
+    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
     description: "En el mismo lugar que tu servidor de Minecraft para conectar el chat con Discord.",
     includes: ["Te ayudamos a pasarlo", "Ayuda en menos de 15 min", "Activación rápida"],
-    paymenterSlug: "discord-bots",
   },
 ];
 
-export function getGameCheckoutUrl(slug: string): string {
-  return paymenterProductUrl(slug);
-}
+export const FREE_GAMES_URL = paymenterProductUrl(SITE.slugs.freeGames);
+export const FREE_BOTS_URL = paymenterProductUrl(SITE.slugs.freeBots);
+export const PREMIUM_GAMES_URL = paymenterProductUrl(SITE.slugs.premiumGames);

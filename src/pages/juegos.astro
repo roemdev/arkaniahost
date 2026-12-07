@@ -1,24 +1,49 @@
 ---
+import { ArrowUpRight } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCatalogGrid from "../components/interactive/GameCatalogGrid";
+import { FREE_GAMES_URL, PREMIUM_GAMES_URL } from "../data/catalog";
 import { SITE } from "../config/site";
 ---
 
 <BaseLayout
   title="Juegos | ArkaniaHost"
-  description="Servidores gratuitos en Pennsylvania centrados en Minecraft y compatibles con Palworld, Project Zomboid, Enshrouded y Hytale."
+  description="Servidores en Pennsylvania centrados en Minecraft y compatibles con Palworld, Project Zomboid, Enshrouded e Hytale: plan gratis o premium."
 >
   <section class="py-12 sm:py-16 border-b hairline-border">
-    <div class="site-container space-y-3">
-      <p class="font-mono text-xs text-ink-muted">
-        {SITE.freeSpecs.gameVCores} vCores CPU · {SITE.freeSpecs.gameRamGb} GB RAM · {SITE.location}
-      </p>
-      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink-primary">
-        Juegos disponibles
-      </h1>
-      <p class="text-sm sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
-        Nos enfocamos en Minecraft (Java y Bedrock), y también puedes crear servidores de Palworld, Project Zomboid, Enshrouded y Hytale desde el navegador.
-      </p>
+    <div class="site-container flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <p class="font-mono text-xs text-ink-muted">
+          Gratis: {SITE.freeSpecs.gameVCores} vCores · {SITE.freeSpecs.gameRamGb} GB · {SITE.freeSpecs.gameStorageGb} GB | Premium: {SITE.premiumSpecs.gameVCores} vCores · {SITE.premiumSpecs.gameRamGb} GB · {SITE.premiumSpecs.gameStorageGb} GB
+        </p>
+        <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink-primary">
+          Juegos disponibles
+        </h1>
+        <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
+          Nos enfocamos en Minecraft (Java y Bedrock), y también puedes abrir Palworld, Project Zomboid, Enshrouded e Hytale. Al crear tu servidor, eliges el juego directamente dentro del panel.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={FREE_GAMES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
+        >
+          Crear gratis
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+        <a
+          href={PREMIUM_GAMES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
+        >
+          Elegir Premium (${SITE.premiumSpecs.monthlyPriceUsd}/mes)
+          <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
     </div>
   </section>
 

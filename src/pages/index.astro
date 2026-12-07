@@ -5,8 +5,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import GameCatalogGrid from "../components/interactive/GameCatalogGrid";
 import LatencyTester from "../components/interactive/LatencyTester";
 import FaqAccordion from "../components/interactive/FaqAccordion";
-import { BOT_RUNTIMES } from "../data/catalog";
-import { SERVICE_REAL_FACTS, SITE, paymenterProductUrl } from "../config/site";
+import {
+  BOT_RUNTIMES,
+  FREE_BOTS_URL,
+  FREE_GAMES_URL,
+  PREMIUM_GAMES_URL,
+} from "../data/catalog";
+import { SERVICE_REAL_FACTS, SITE } from "../config/site";
 
 const faqEntries = (await getCollection("faq"))
   .sort((a, b) => a.data.order - b.data.order)
@@ -28,33 +33,33 @@ const faqEntries = (await getCollection("faq"))
     <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
         <p class="font-mono text-xs text-ink-muted">
-          {SITE.location} · {SITE.freeSpecs.gameVCores} vCores CPU · {SITE.freeSpecs.gameRamGb} GB RAM
+          {SITE.location} · Gratis o Premium
         </p>
 
         <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-primary leading-[1.08]">
-          Servidores gratuitos para Minecraft y tus mundos en grupo.
+          Servidores para Minecraft y tus mundos en grupo.
         </h1>
 
         <p class="text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
-          Enfocados en Minecraft, y compatibles con Palworld, Project Zomboid, Enshrouded, Hytale y bots de Discord 24/7. Sin pagar nada y con soporte directo en menos de 15 minutos.
+          Enfocados en Minecraft, y compatibles con Palworld, Project Zomboid, Enshrouded, Hytale y bots de Discord 24/7. Eliges el juego dentro del panel, con soporte directo en menos de 15 minutos.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href={SITE.urls.miEspacio}
+            href={FREE_GAMES_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-primary px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-1.5"
           >
-            Crear servidor gratis
+            Empezar gratis
             <ArrowUpRight class="w-4 h-4" />
           </a>
 
           <a
-            href="#juegos"
+            href="#planes"
             class="btn-secondary px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-1.5"
           >
-            Ver juegos
+            Ver planes
             <ArrowRight class="w-4 h-4" />
           </a>
         </div>
@@ -62,41 +67,168 @@ const faqEntries = (await getCollection("faq"))
 
       <dl class="lg:col-span-5 grid grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
         <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
-          <dt class="text-xs text-ink-muted">Juegos</dt>
-          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
-            3 vCores · 6 GB
+          <dt class="text-xs text-ink-muted">Plan gratis</dt>
+          <dd class="font-display text-base sm:text-lg font-semibold text-ink-primary">
+            {SITE.freeSpecs.gameVCores} vCores · {SITE.freeSpecs.gameRamGb} GB
           </dd>
-          <p class="text-xs text-ink-secondary">CPU y RAM gratis</p>
+          <p class="text-xs text-ink-secondary">{SITE.freeSpecs.gameStorageGb} GB almacenamiento</p>
+        </div>
+
+        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
+          <dt class="text-xs text-ink-muted">Plan premium</dt>
+          <dd class="font-display text-base sm:text-lg font-semibold text-ink-primary">
+            {SITE.premiumSpecs.gameVCores} vCores · {SITE.premiumSpecs.gameRamGb} GB
+          </dd>
+          <p class="text-xs text-ink-secondary">{SITE.premiumSpecs.gameStorageGb} GB · nodo exclusivo</p>
         </div>
 
         <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
           <dt class="text-xs text-ink-muted">Bots de Discord</dt>
-          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+          <dd class="font-display text-base sm:text-lg font-semibold text-ink-primary">
             {SITE.freeSpecs.botRamRange} RAM
           </dd>
-          <p class="text-xs text-ink-secondary">Activos las 24 h</p>
+          <p class="text-xs text-ink-secondary">Gratis las 24 h</p>
         </div>
 
         <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
           <dt class="text-xs text-ink-muted">Soporte directo</dt>
-          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
+          <dd class="font-display text-base sm:text-lg font-semibold text-ink-primary">
             {SITE.supportResponseSla}
           </dd>
           <p class="text-xs text-ink-secondary">Tickets y Discord</p>
-        </div>
-
-        <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
-          <dt class="text-xs text-ink-muted">Disponibilidad</dt>
-          <dd class="font-display text-lg sm:text-xl font-semibold text-ink-primary">
-            {SITE.uptimeGuarantee}
-          </dd>
-          <p class="text-xs text-ink-secondary">Pennsylvania, USA</p>
         </div>
       </dl>
     </div>
   </section>
 
-  <!-- 2. JUEGOS -->
+  <!-- 2. PLANES -->
+  <section id="planes" class="py-14 sm:py-16 lg:py-20 border-b hairline-border bg-bg-subtle">
+    <div class="site-container space-y-8">
+      <div class="space-y-1.5">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-primary">
+          Elige cómo empezar
+        </h2>
+        <p class="text-sm text-ink-secondary">
+          Ambos planes te permiten elegir cualquiera de los 5 juegos dentro del panel.
+        </p>
+      </div>
+
+      <div class="rounded-xl overflow-hidden border hairline-border bg-white/[0.08] space-y-px">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px">
+          <!-- GRATIS -->
+          <article class="bg-bg-surface p-6 sm:p-8 flex flex-col justify-between gap-8">
+            <div class="space-y-5">
+              <div class="flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-ink-primary">Gratis</h3>
+                  <p class="text-xs text-ink-muted mt-0.5">Para jugar con tu grupo sin pagar</p>
+                </div>
+                <p class="font-display text-2xl font-semibold text-ink-primary">$0</p>
+              </div>
+
+              <p class="font-mono text-xs text-ink-secondary">
+                {SITE.freeSpecs.gameVCores} vCores CPU · {SITE.freeSpecs.gameRamGb} GB RAM · {SITE.freeSpecs.gameStorageGb} GB almacenamiento
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>Elige entre los 5 juegos dentro del panel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>Copias de seguridad y soporte en menos de 15 min</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <Minus class="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
+                  <span>Se elimina si pasa 7 días seguidos sin actividad</span>
+                </li>
+              </ul>
+            </div>
+
+            <a
+              href={FREE_GAMES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
+            >
+              Crear servidor gratis
+              <ArrowUpRight class="w-4 h-4" />
+            </a>
+          </article>
+
+          <!-- PREMIUM -->
+          <article class="bg-bg-surface p-6 sm:p-8 flex flex-col justify-between gap-8">
+            <div class="space-y-5">
+              <div class="flex items-baseline justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-xl font-semibold text-ink-primary">Premium</h3>
+                  <p class="text-xs text-violet-soft mt-0.5">Nodo exclusivo de pago</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-display text-2xl font-semibold text-ink-primary">
+                    ${SITE.premiumSpecs.monthlyPriceUsd}
+                    <span class="text-xs font-normal text-ink-muted">/mes</span>
+                  </p>
+                  <p class="text-xs text-ink-secondary">
+                    o ${SITE.premiumSpecs.annualPriceUsd}/año (${SITE.premiumSpecs.annualMonthlyEquivalentUsd}/mes)
+                  </p>
+                </div>
+              </div>
+
+              <p class="font-mono text-xs text-violet-soft">
+                {SITE.premiumSpecs.gameVCores} vCores CPU · {SITE.premiumSpecs.gameRamGb} GB RAM · {SITE.premiumSpecs.gameStorageGb} GB almacenamiento
+              </p>
+
+              <ul class="space-y-2.5 text-sm text-ink-secondary">
+                <li class="flex items-start gap-2.5">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>Nodo exclusivo sin compartir recursos con servidores gratis</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>Sin límite de 7 días: tu mundo nunca se borra por inactividad</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                  <span>Ahorra ${SITE.premiumSpecs.annualSavingsUsd} USD pagando el plan anual</span>
+                </li>
+              </ul>
+            </div>
+
+            <a
+              href={PREMIUM_GAMES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
+            >
+              Elegir Premium
+              <ArrowUpRight class="w-4 h-4" />
+            </a>
+          </article>
+        </div>
+
+        <!-- COTIZABLE > 9 GB -->
+        <div class="bg-bg-surface px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-ink-secondary">
+            <strong class="text-ink-primary font-medium">¿Necesitas más de 9 GB de RAM?</strong>{" "}
+            Con 9 GB corres prácticamente todo, pero si tu comunidad necesita más, lo cotizamos a medida.
+          </p>
+          <a
+            href={SITE.urls.tickets}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-ink-primary hover:text-violet-soft inline-flex items-center gap-1 shrink-0 transition-colors"
+          >
+            Cotizar espacio
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. JUEGOS -->
   <section id="juegos" class="py-14 sm:py-16 lg:py-20 border-b hairline-border">
     <div class="site-container space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -105,7 +237,7 @@ const faqEntries = (await getCollection("faq"))
             Juegos disponibles
           </h2>
           <p class="text-sm text-ink-secondary">
-            Cada servidor gratuito incluye {SITE.freeSpecs.gameVCores} vCores de CPU, {SITE.freeSpecs.gameRamGb} GB de RAM y copias de seguridad.
+            Una vez creado tu servicio, eliges o cambias cualquiera de estos juegos dentro del panel.
           </p>
         </div>
 
@@ -122,7 +254,7 @@ const faqEntries = (await getCollection("faq"))
     </div>
   </section>
 
-  <!-- 3. BOTS DE DISCORD -->
+  <!-- 4. BOTS DE DISCORD -->
   <section class="py-14 sm:py-16 lg:py-20 border-b hairline-border bg-bg-subtle">
     <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class="lg:col-span-6 space-y-4">
@@ -140,7 +272,7 @@ const faqEntries = (await getCollection("faq"))
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href={paymenterProductUrl("discord-bots")}
+            href={FREE_BOTS_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
@@ -174,7 +306,7 @@ const faqEntries = (await getCollection("faq"))
     </div>
   </section>
 
-  <!-- 4. CONEXIÓN + CONDICIONES -->
+  <!-- 5. CONEXIÓN + CONDICIONES -->
   <section class="py-14 sm:py-16 lg:py-20 border-b hairline-border">
     <div class="site-container space-y-6 sm:space-y-8">
       <div id="ping">
@@ -233,7 +365,7 @@ const faqEntries = (await getCollection("faq"))
     </div>
   </section>
 
-  <!-- 5. FAQ -->
+  <!-- 6. FAQ -->
   <section id="faq" class="py-14 sm:py-16 lg:py-20 bg-bg-subtle">
     <div class="site-container space-y-6">
       <h2 class="font-display text-2xl font-semibold text-ink-primary">Preguntas frecuentes</h2>

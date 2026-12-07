@@ -1,7 +1,7 @@
 ---
 import { ArrowUpRight, Check } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BOT_RUNTIMES, BOT_USE_CASES, FREE_BOTS_URL } from "../data/catalog";
+import { BOT_RUNTIMES, BOT_USE_CASES, BOTS_PRODUCT_URL } from "../data/catalog";
 import { SITE } from "../config/site";
 ---
 
@@ -22,7 +22,7 @@ import { SITE } from "../config/site";
       </p>
       <div class="pt-1">
         <a
-          href={FREE_BOTS_URL}
+          href={BOTS_PRODUCT_URL}
           target="_blank"
           rel="noopener noreferrer"
           class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
@@ -70,7 +70,7 @@ import { SITE } from "../config/site";
             </div>
 
             <a
-              href={FREE_BOTS_URL}
+              href={BOTS_PRODUCT_URL}
               target="_blank"
               rel="noopener noreferrer"
               class="text-xs font-medium text-ink-primary hover:text-violet-soft inline-flex items-center gap-1 pt-4 border-t hairline-border transition-colors"

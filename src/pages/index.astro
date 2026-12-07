@@ -7,9 +7,8 @@ import LatencyTester from "../components/interactive/LatencyTester";
 import FaqAccordion from "../components/interactive/FaqAccordion";
 import {
   BOT_RUNTIMES,
-  FREE_BOTS_URL,
-  FREE_GAMES_URL,
-  PREMIUM_GAMES_URL,
+  BOTS_PRODUCT_URL,
+  GAMES_PRODUCT_URL,
 } from "../data/catalog";
 import { SERVICE_REAL_FACTS, SITE } from "../config/site";
 
@@ -46,7 +45,7 @@ const faqEntries = (await getCollection("faq"))
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href={FREE_GAMES_URL}
+            href={GAMES_PRODUCT_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-primary px-5 py-2.5 rounded-lg text-sm inline-flex items-center gap-1.5"
@@ -147,7 +146,7 @@ const faqEntries = (await getCollection("faq"))
             </div>
 
             <a
-              href={FREE_GAMES_URL}
+              href={GAMES_PRODUCT_URL}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-secondary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
@@ -197,7 +196,7 @@ const faqEntries = (await getCollection("faq"))
             </div>
 
             <a
-              href={PREMIUM_GAMES_URL}
+              href={GAMES_PRODUCT_URL}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-primary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
@@ -272,7 +271,7 @@ const faqEntries = (await getCollection("faq"))
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href={FREE_BOTS_URL}
+            href={BOTS_PRODUCT_URL}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"

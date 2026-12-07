@@ -166,6 +166,5 @@ export const BOT_USE_CASES: BotUseCase[] = [
   },
 ];
 
-export const FREE_GAMES_URL = paymenterProductUrl(SITE.slugs.freeGames);
-export const FREE_BOTS_URL = paymenterProductUrl(SITE.slugs.freeBots);
-export const PREMIUM_GAMES_URL = paymenterProductUrl(SITE.slugs.premiumGames);
+export const GAMES_PRODUCT_URL = paymenterProductUrl(SITE.slugs.games);
+export const BOTS_PRODUCT_URL = paymenterProductUrl(SITE.slugs.bots);

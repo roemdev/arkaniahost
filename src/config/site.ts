@@ -30,9 +30,8 @@ export const SITE = {
   },
 
   slugs: {
-    freeGames: "juegos-hosting-gratis",
-    freeBots: "bots-hosting-gratis",
-    premiumGames: "juegos-hosting-premium",
+    games: "hosting-de-juegos",
+    bots: "hosting-de-bots",
   },
 
   urls: {

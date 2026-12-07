@@ -1,6 +1,6 @@
 {
   "question": "¿Qué juegos y planes ofrecen?",
-  "answer": "Nos enfocamos en Minecraft (Java y Bedrock), y también incluimos Palworld, Project Zomboid, Enshrouded e Hytale; eliges el juego directamente dentro del panel. El plan gratis ofrece 2 vCores, 6 GB de RAM y 60 GB de almacenamiento; el plan premium (desde $10.99/mes o $104.99/año) ofrece 3 vCores, 9 GB de RAM y 120 GB en nodo exclusivo (y más RAM cotizable). Los bots de Discord 24/7 tienen 256 MB de RAM gratis.",
+  "answer": "Nos enfocamos en Minecraft (Java y Bedrock), y también incluimos Palworld, Project Zomboid, Enshrouded e Hytale; eliges el juego directamente dentro del panel. Para juegos, el plan gratis ofrece 2 vCores, 6 GB de RAM y 60 GB de almacenamiento, y el premium ($11.99/mes o $119.90/año) ofrece 3 vCores, 9 GB de RAM y 120 GB en nodo exclusivo. Para bots de Discord 24/7, el plan gratis tiene 256 MB de RAM y 1 GB de almacenamiento, y el premium ($2.49/mes o $24.90/año) ofrece 1 GB de RAM y 5 GB de almacenamiento.",
   "category": "general",
   "order": 1,
   "openByDefault": true

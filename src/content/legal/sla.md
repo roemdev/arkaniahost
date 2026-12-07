@@ -19,6 +19,6 @@ El objetivo del **99% de disponibilidad** aplica a la conectividad y operativida
 
 No se contabilizan dentro del 99% SLA ni garantizan continuidad:
 - Ataques DDoS o saturaciones externas de red, ya que **los nodos no cuentan con protección DDoS dedicada** (ver [Términos de Servicio](/legal/terms)).
-- Caídas provocadas por mods, plugins, mundos dañados o código de bot que supere los recursos asignados (`2 vCores / 6 GB RAM / 60 GB` en juegos gratis, `3 vCores / 9 GB RAM / 120 GB` en juegos premium o `256 MB RAM` en bots).
+- Caídas provocadas por mods, plugins, mundos dañados o código de bot que supere los recursos asignados (`2 vCores / 6 GB RAM / 60 GB` en juegos gratis, `3 vCores / 9 GB RAM / 120 GB` en juegos premium, `256 MB RAM / 1 GB` en bots gratis o `1 GB RAM / 5 GB` en bots premium).
 - Eliminaciones ejecutadas en el plan gratuito por superar los **7 días de inactividad** o por incumplir los Términos de Servicio.
 - Mantenimientos programados previamente avisados.

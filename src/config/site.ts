@@ -3,9 +3,9 @@ export const SITE = {
   domain: "https://arkaniahost.xyz",
   tagline: "Servidores gratis y premium para Minecraft y tus mundos en grupo.",
   subTagline:
-    "Plan gratis (2 vCores, 6 GB RAM, 60 GB) y plan premium en nodo exclusivo (3 vCores, 9 GB RAM, 120 GB), más bots de Discord 24/7.",
+    "Juegos gratis (2 vCores, 6 GB RAM, 60 GB) o premium (3 vCores, 9 GB RAM, 120 GB), y bots de Discord 24/7 (256 MB / 1 GB RAM).",
   description:
-    "Servidores en Pennsylvania, USA para Minecraft (Java y Bedrock), Palworld, Project Zomboid, Enshrouded e Hytale: gratis (2 vCores, 6 GB RAM, 60 GB) o premium (3 vCores, 9 GB RAM, 120 GB), más bots de Discord 24/7 (256 MB RAM).",
+    "Servidores en Pennsylvania, USA para Minecraft (Java y Bedrock), Palworld, Project Zomboid, Enshrouded e Hytale: gratis (2 vCores, 6 GB RAM, 60 GB) o premium (3 vCores, 9 GB RAM, 120 GB), más bots de Discord 24/7 (256 MB / 1 GB RAM).",
   locale: "es_ES",
   location: "Pennsylvania, USA",
   supportResponseSla: "< 15 min",
@@ -17,16 +17,23 @@ export const SITE = {
     gameRamGb: 6,
     gameStorageGb: 60,
     botRamRange: "256 MB",
+    botStorageGb: 1,
   },
 
   premiumSpecs: {
     gameVCores: 3,
     gameRamGb: 9,
     gameStorageGb: 120,
-    monthlyPriceUsd: "10.99",
-    annualPriceUsd: "104.99",
-    annualMonthlyEquivalentUsd: "8.75",
-    annualSavingsUsd: "26.89",
+    monthlyPriceUsd: "11.99",
+    annualPriceUsd: "119.90",
+    annualMonthlyEquivalentUsd: "9.99",
+    annualSavingsUsd: "23.98",
+    botRamGb: 1,
+    botStorageGb: 5,
+    botMonthlyPriceUsd: "2.49",
+    botAnnualPriceUsd: "24.90",
+    botAnnualMonthlyEquivalentUsd: "2.08",
+    botAnnualSavingsUsd: "4.98",
   },
 
   slugs: {
@@ -82,17 +89,17 @@ export const TEAM_MEMBERS = [
 
 export const SERVICE_REAL_FACTS = {
   included: [
-    "Plan gratis: 2 vCores de CPU, 6 GB de RAM y 60 GB de almacenamiento.",
-    "Plan premium: 3 vCores de CPU, 9 GB de RAM y 120 GB en nodo exclusivo.",
-    "Bots de Discord 24/7 con 256 MB de RAM.",
+    "Juegos gratis: 2 vCores de CPU, 6 GB de RAM y 60 GB de almacenamiento.",
+    "Juegos premium: 3 vCores de CPU, 9 GB de RAM y 120 GB en nodo exclusivo.",
+    "Bots de Discord 24/7: gratis (256 MB RAM, 1 GB) o premium (1 GB RAM, 5 GB).",
     "Servidores ubicados en Pennsylvania, USA.",
     "Copias de seguridad configurables desde el panel web.",
     "Te ayudamos gratis a pasar tu mundo o bot desde otro host.",
     "Soporte directo en menos de 15 minutos y 99% de disponibilidad.",
   ],
   conditions: [
-    "El plan gratis se mantiene sin costo mientras tenga actividad real.",
-    "En el plan gratis, tras 7 días seguidos sin uso, el servidor y sus archivos se eliminan (en Premium no aplica).",
+    "Los planes gratis se mantienen sin costo mientras tengan actividad real.",
+    "En los planes gratis, tras 7 días seguidos sin uso, la instancia y sus archivos se eliminan (en Premium no aplica).",
     "Los nodos gratuitos no incluyen protección dedicada contra ataques masivos (anti-DDoS).",
   ],
 } as const;

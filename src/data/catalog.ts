@@ -148,20 +148,28 @@ export const BOT_RUNTIMES: BotRuntime[] = [
 export const BOT_USE_CASES: BotUseCase[] = [
   {
     title: "Bot sencillo 24/7",
-    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
-    description: "Para mensajes de bienvenida, comandos básicos, roles o avisos en tu servidor.",
-    includes: [`${SITE.freeSpecs.botRamRange} de RAM`, "Node.js, Python o Java", "Control desde el navegador"],
+    ramBadge: `${SITE.freeSpecs.botRamRange} RAM · ${SITE.freeSpecs.botStorageGb} GB`,
+    description: "Para mensajes de bienvenida, comandos básicos, roles o avisos en tu servidor sin costo.",
+    includes: [
+      `${SITE.freeSpecs.botRamRange} de RAM y ${SITE.freeSpecs.botStorageGb} GB de almacenamiento`,
+      "Node.js, Python o Java",
+      "Control desde el navegador",
+    ],
   },
   {
-    title: "Moderación y tickets",
-    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
-    description: "Suficiente para automatizar moderación, tickets de ayuda y comandos de tu comunidad.",
-    includes: [`${SITE.freeSpecs.botRamRange} de RAM`, "Copias de seguridad", "Se reinicia solo si se cierra"],
+    title: "Moderación, tickets o base de datos",
+    ramBadge: `${SITE.premiumSpecs.botRamGb} GB RAM · ${SITE.premiumSpecs.botStorageGb} GB`,
+    description: "Mayor espacio y memoria en nodo exclusivo para bots grandes o con muchos archivos.",
+    includes: [
+      `${SITE.premiumSpecs.botRamGb} GB de RAM y ${SITE.premiumSpecs.botStorageGb} GB de almacenamiento`,
+      "Sin límite de 7 días por inactividad",
+      "Copias de seguridad configurables",
+    ],
   },
   {
     title: "Conectado a tu juego",
-    ramBadge: `${SITE.freeSpecs.botRamRange} RAM`,
-    description: "En el mismo lugar que tu servidor de Minecraft para conectar el chat con Discord.",
+    ramBadge: "Pennsylvania, USA",
+    description: "En la misma ubicación que tu servidor de Minecraft para conectar el chat con Discord.",
     includes: ["Te ayudamos a pasarlo", "Ayuda en menos de 15 min", "Activación rápida"],
   },
 ];

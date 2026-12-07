@@ -84,9 +84,11 @@ const faqEntries = (await getCollection("faq"))
         <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
           <dt class="text-xs text-ink-muted">Bots de Discord</dt>
           <dd class="font-display text-base sm:text-lg font-semibold text-ink-primary">
-            {SITE.freeSpecs.botRamRange} RAM
+            {SITE.freeSpecs.botRamRange} · {SITE.premiumSpecs.botRamGb} GB
           </dd>
-          <p class="text-xs text-ink-secondary">Gratis las 24 h</p>
+          <p class="text-xs text-ink-secondary">
+            {SITE.freeSpecs.botStorageGb} GB gratis o {SITE.premiumSpecs.botStorageGb} GB premium
+          </p>
         </div>
 
         <div class="bg-bg-surface p-5 sm:p-6 space-y-1">
@@ -258,15 +260,15 @@ const faqEntries = (await getCollection("faq"))
     <div class="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       <div class="lg:col-span-6 space-y-4">
         <p class="font-mono text-xs text-ink-muted">
-          Bots de Discord 24/7 · {SITE.freeSpecs.botRamRange} RAM
+          Bots de Discord 24/7 · Gratis {SITE.freeSpecs.botRamRange} ({SITE.freeSpecs.botStorageGb} GB) · Premium {SITE.premiumSpecs.botRamGb} GB ({SITE.premiumSpecs.botStorageGb} GB)
         </p>
 
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink-primary">
-          Tu bot encendido todo el día, sin costo
+          Tu bot encendido todo el día
         </h2>
 
         <p class="text-sm sm:text-base text-ink-secondary leading-relaxed">
-          Mantén tu bot funcionando las 24 horas con {SITE.freeSpecs.botRamRange} de RAM sin usar tu computadora. Compatible con Node.js, Python y Java para moderación, tickets o conectar el chat con Minecraft.
+          Elige gratis ({SITE.freeSpecs.botRamRange} de RAM y {SITE.freeSpecs.botStorageGb} GB de almacenamiento) o pasa al nodo exclusivo premium ({SITE.premiumSpecs.botRamGb} GB de RAM y {SITE.premiumSpecs.botStorageGb} GB por ${SITE.premiumSpecs.botMonthlyPriceUsd}/mes o ${SITE.premiumSpecs.botAnnualPriceUsd}/año). Compatible con Node.js, Python y Java.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">

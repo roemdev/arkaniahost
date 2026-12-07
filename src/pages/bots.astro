@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Check } from "@lucide/astro";
+import { ArrowUpRight, Check, Minus } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { BOT_RUNTIMES, BOT_USE_CASES, BOTS_PRODUCT_URL } from "../data/catalog";
 import { SITE } from "../config/site";
@@ -7,18 +7,18 @@ import { SITE } from "../config/site";
 
 <BaseLayout
   title="Bots de Discord | ArkaniaHost"
-  description="Mantén tu bot de Discord encendido las 24 horas en Node.js, Python o Java con 256 MB de RAM en Pennsylvania."
+  description="Aloja tu bot de Discord 24/7 en Node.js, Python o Java: plan gratis (256 MB RAM, 1 GB) o premium (1 GB RAM, 5 GB) en Pennsylvania."
 >
   <section class="py-12 sm:py-16 border-b hairline-border">
     <div class="site-container space-y-4">
       <p class="font-mono text-xs text-ink-muted">
-        {SITE.freeSpecs.botRamRange} RAM · {SITE.location}
+        Gratis: {SITE.freeSpecs.botRamRange} RAM · {SITE.freeSpecs.botStorageGb} GB | Premium: {SITE.premiumSpecs.botRamGb} GB RAM · {SITE.premiumSpecs.botStorageGb} GB
       </p>
       <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink-primary">
         Bots de Discord 24/7
       </h1>
       <p class="text-sm sm:text-base text-ink-secondary max-w-2xl leading-relaxed">
-        Deja tu bot encendido todo el día con {SITE.freeSpecs.botRamRange} de RAM sin costo. Sube tus archivos desde el navegador, consulta su estado en vivo y configura copias de seguridad.
+        Deja tu bot encendido todo el día sin usar tu propia computadora. Puedes empezar gratis o elegir el plan premium en nodo exclusivo directamente en Mi Espacio.
       </p>
       <div class="pt-1">
         <a
@@ -27,9 +27,103 @@ import { SITE } from "../config/site";
           rel="noopener noreferrer"
           class="btn-discord px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5"
         >
-          Crear bot en Mi Espacio
+          Elegir plan en Mi Espacio
           <ArrowUpRight class="w-4 h-4" />
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES BOTS: GRATIS VS PREMIUM -->
+  <section class="py-12 sm:py-16 border-b hairline-border bg-bg-subtle">
+    <div class="site-container space-y-6">
+      <h2 class="font-display text-xl font-semibold text-ink-primary">Planes disponibles</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] rounded-xl overflow-hidden border hairline-border">
+        <article class="bg-bg-surface p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <h3 class="font-display text-lg font-semibold text-ink-primary">Bots Gratis</h3>
+                <p class="text-xs text-ink-muted mt-0.5">Para bots ligeros y proyectos personales</p>
+              </div>
+              <p class="font-display text-xl font-semibold text-ink-primary">$0</p>
+            </div>
+
+            <p class="font-mono text-xs text-ink-secondary">
+              {SITE.freeSpecs.botRamRange} RAM · {SITE.freeSpecs.botStorageGb} GB almacenamiento
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-ink-secondary">
+              <li class="flex items-start gap-2">
+                <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                <span>Node.js, Python o Java 24/7</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Minus class="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
+                <span>Se elimina tras 7 días seguidos sin actividad</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href={BOTS_PRODUCT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
+          >
+            Crear bot gratis
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+        </article>
+
+        <article class="bg-bg-surface p-6 sm:p-7 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <h3 class="font-display text-lg font-semibold text-ink-primary">Bots Premium</h3>
+                <p class="text-xs text-violet-soft mt-0.5">Nodo exclusivo de pago</p>
+              </div>
+              <div class="text-right">
+                <p class="font-display text-xl font-semibold text-ink-primary">
+                  ${SITE.premiumSpecs.botMonthlyPriceUsd}
+                  <span class="text-xs font-normal text-ink-muted">/mes</span>
+                </p>
+                <p class="text-xs text-ink-secondary">
+                  o ${SITE.premiumSpecs.botAnnualPriceUsd}/año (${SITE.premiumSpecs.botAnnualMonthlyEquivalentUsd}/mes)
+                </p>
+              </div>
+            </div>
+
+            <p class="font-mono text-xs text-violet-soft">
+              {SITE.premiumSpecs.botRamGb} GB RAM · {SITE.premiumSpecs.botStorageGb} GB almacenamiento
+            </p>
+
+            <ul class="space-y-2 text-xs sm:text-sm text-ink-secondary">
+              <li class="flex items-start gap-2">
+                <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                <span>4× más RAM y 5× más espacio en nodo exclusivo</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                <span>Sin borrado por inactividad de 7 días</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
+                <span>Ahorra ${SITE.premiumSpecs.botAnnualSavingsUsd} USD pagando el plan anual</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href={BOTS_PRODUCT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm inline-flex items-center justify-center gap-1.5"
+          >
+            Elegir Bots Premium
+            <ArrowUpRight class="w-4 h-4" />
+          </a>
+        </article>
       </div>
     </div>
   </section>

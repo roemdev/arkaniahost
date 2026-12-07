@@ -8,7 +8,7 @@ updatedAt: "7 de diciembre de 2026"
 
 ### 1. Provisión del Servicio y Tu Cuenta
 
-ArkaniaHost ofrece alojamiento en **Pennsylvania, USA** centrado en **Minecraft (Java y Bedrock)** y compatible con **5 juegos** (Minecraft, Palworld, Project Zomboid, Enshrouded e Hytale): un **plan gratuito** (`2 vCores`, `6 GB RAM`, `60 GB` de almacenamiento) y un **plan premium** en nodo exclusivo (`3 vCores`, `9 GB RAM`, `120 GB` de almacenamiento), además de **bots de Discord** (Node.js, Python y Java) con **256 MB de RAM**.
+ArkaniaHost ofrece alojamiento en **Pennsylvania, USA** centrado en **Minecraft (Java y Bedrock)** y compatible con **5 juegos** (Minecraft, Palworld, Project Zomboid, Enshrouded e Hytale): un **plan gratuito** (`2 vCores`, `6 GB RAM`, `60 GB` de almacenamiento) y un **plan premium** en nodo exclusivo (`3 vCores`, `9 GB RAM`, `120 GB` de almacenamiento), además de **bots de Discord** (Node.js, Python y Java) en **plan gratuito** (`256 MB RAM`, `1 GB` de almacenamiento) y **plan premium** (`1 GB RAM`, `5 GB` de almacenamiento).
 
 Para crear una instancia en **Mi Espacio**, debes usar datos válidos, no crear múltiples cuentas para acaparar recursos y proteger tus credenciales tanto en **Mi Espacio** como en el **Panel**.
 

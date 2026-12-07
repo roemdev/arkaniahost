@@ -1,6 +1,6 @@
 {
   "question": "¿Cómo funciona el hosting para Bots de Discord?",
-  "answer": "Puedes alojar tu bot en Node.js, Python o Java sin costo con 256 MB de RAM y encendido 24/7. Subes tus archivos desde el navegador, instalas lo necesario y ves su estado en vivo.",
+  "answer": "Puedes alojar tu bot en Node.js, Python o Java las 24 horas: el plan gratis incluye 256 MB de RAM y 1 GB de almacenamiento, y el plan premium incluye 1 GB de RAM y 5 GB de almacenamiento en nodo exclusivo. Subes tus archivos desde el navegador y ves su estado en vivo.",
   "category": "bots",
   "order": 5,
   "openByDefault": false

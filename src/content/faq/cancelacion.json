@@ -1,6 +1,6 @@
 {
-  "question": "¿Qué pasa si dejo de usar mi servidor?",
-  "answer": "En el plan gratuito, si un servidor permanece inactivo durante 7 días consecutivos (1 semana), lo eliminamos para liberar recursos; mientras tenga actividad sigue funcionando sin costo. En el plan premium no existe esta eliminación por inactividad.",
+  "question": "¿Cómo funciona la renovación del plan gratuito?",
+  "answer": "El plan gratuito es renovable de forma manual cada 7 días sin costo desde Mi Espacio. Si no se renueva a tiempo, te avisamos por correo electrónico antes de eliminar el servidor y sus archivos para liberar recursos. En el plan premium no existe esta renovación semanal.",
   "category": "general",
   "order": 7,
   "openByDefault": false

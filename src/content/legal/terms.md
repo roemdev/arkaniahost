@@ -1,7 +1,7 @@
 ---
 title: "Términos de Servicio y Uso Justo"
-description: "Condiciones de uso, regla de inactividad de 7 días y alcance de red para los servicios gratuitos de ArkaniaHost."
-updatedAt: "7 de diciembre de 2026"
+description: "Condiciones de uso, renovación manual cada 7 días y alcance de red para los servicios gratuitos de ArkaniaHost."
+updatedAt: "8 de diciembre de 2026"
 ---
 
 > Al crear o utilizar cualquier servicio en **ArkaniaHost** ("nosotros", "la Plataforma"), aceptas estos Términos de Servicio. Buscamos explicar de forma clara qué ofrecemos, cuáles son las reglas de uso y qué limitaciones reales existen.
@@ -25,18 +25,18 @@ No está permitido:
 
 > Detectar cualquiera de estas prácticas implica la suspensión o eliminación inmediata de la cuenta y sus instancias asociadas.
 
-### 3. Regla de Inactividad en el Plan Gratuito (7 días)
+### 3. Renovación Manual en el Plan Gratuito (cada 7 días)
 
-Para mantener capacidad disponible para comunidades activas en el nodo gratuito, aplicamos una regla directa de inactividad (no aplicable al plan Premium mientras se mantenga activo):
+Para mantener capacidad disponible para comunidades activas en el nodo gratuito, los servicios gratuitos funcionan bajo un esquema de **renovación manual cada 7 días** sin costo (no aplicable al plan Premium mientras se mantenga activo):
 
-- **Actividad normal:** Mientras el servidor gratuito tenga uso o el bot esté activo conforme a su propósito, permanece operativo sin costo.
-- **Inactividad de 7 días:** Si un servidor gratuito permanece **1 semana (7 días consecutivos) inactivo**, se elimina de forma automática/administrativa junto con sus archivos para liberar espacio en el nodo.
+- **Renovación cada 7 días:** Para mantener operativo tu servidor de juego o bot gratuito, debes renovarlo manualmente cada **7 días (1 semana)** sin costo desde **Mi Espacio**.
+- **Aviso previo y eliminación:** Si no realizas la renovación dentro del plazo, enviaremos un **aviso por correo electrónico** antes de eliminar la instancia junto con sus archivos para liberar espacio en el nodo.
 
-Te recomendamos descargar periódicamente una copia local de tu mundo o base de datos si planeas dejar de jugar por más de una semana.
+Te recomendamos descargar periódicamente una copia local de tu mundo o base de datos si planeas pausar tu proyecto o dejar de renovarlo.
 
 ### 4. Copias de Seguridad (Backups)
 
-El panel dispone de **backups configurables** por el usuario. La configuración y descarga de copias locales antes de actualizar versiones, mods o plugins es responsabilidad de cada administrador de servidor. ArkaniaHost no se responsabiliza por mundos corruptos por mods incompatibles o borrados derivados de la regla de inactividad.
+El panel dispone de **backups configurables** por el usuario. La configuración y descarga de copias locales antes de actualizar versiones, mods o plugins es responsabilidad de cada administrador de servidor. ArkaniaHost no se responsabiliza por mundos corruptos por mods incompatibles o borrados derivados de la falta de renovación en el plan gratuito.
 
 ### 5. Protección DDoS y Alcance de Red
 

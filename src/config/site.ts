@@ -10,7 +10,7 @@ export const SITE = {
   location: "Pennsylvania, USA",
   supportResponseSla: "< 15 min",
   uptimeGuarantee: "99% en línea",
-  inactivityLimitDays: 7,
+  freeRenewalIntervalDays: 7,
 
   freeSpecs: {
     gameVCores: 2,
@@ -98,8 +98,8 @@ export const SERVICE_REAL_FACTS = {
     "Soporte directo en menos de 15 minutos y 99% de disponibilidad.",
   ],
   conditions: [
-    "Los planes gratis se mantienen sin costo mientras tengan actividad real.",
-    "En los planes gratis, tras 7 días seguidos sin uso, la instancia y sus archivos se eliminan (en Premium no aplica).",
+    "Los planes gratis se mantienen sin costo renovándolos manualmente cada 7 días desde Mi Espacio.",
+    "Si no se renueva a tiempo, avisamos por correo antes de eliminar la instancia y sus archivos (en Premium no aplica).",
     "Los nodos gratuitos no incluyen protección dedicada contra ataques masivos (anti-DDoS).",
   ],
 } as const;

@@ -60,7 +60,7 @@ import { SITE } from "../config/site";
               </li>
               <li class="flex items-start gap-2">
                 <Minus class="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
-                <span>Se elimina tras 7 días seguidos sin actividad</span>
+                <span>Renovación manual cada {SITE.freeRenewalIntervalDays} días (avisamos por correo antes de eliminar)</span>
               </li>
             </ul>
           </div>
@@ -105,7 +105,7 @@ import { SITE } from "../config/site";
               </li>
               <li class="flex items-start gap-2">
                 <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
-                <span>Sin borrado por inactividad de 7 días</span>
+                <span>Sin renovación manual cada {SITE.freeRenewalIntervalDays} días</span>
               </li>
               <li class="flex items-start gap-2">
                 <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />

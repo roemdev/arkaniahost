@@ -1,7 +1,7 @@
 ---
 title: "Política de Privacidad"
 description: "Cómo tratamos los datos básicos de cuenta y los archivos de tu servidor o bot en ArkaniaHost."
-updatedAt: "4 de diciembre de 2026"
+updatedAt: "8 de diciembre de 2026"
 ---
 
 > En esta política explicamos qué información recopilamos al usar **ArkaniaHost**, para qué se utiliza y cómo gestionamos la eliminación de archivos.
@@ -21,7 +21,7 @@ Solo solicitamos lo necesario para operar tu cuenta en **Mi Espacio** y prevenir
 Nunca vendemos, alquilamos ni compartimos tus datos o archivos con terceros con fines comerciales. Usamos tus datos únicamente para:
 - Proveer tus servidores de juego o bots de Discord.
 - Brindarte soporte técnico y migraciones asistidas cuando las solicitas.
-- Enviar avisos de mantenimiento, seguridad o inactividad.
+- Enviar avisos de mantenimiento, seguridad, renovación o próxima eliminación del servicio.
 
 ### 3. Sin datos bancarios
 
@@ -29,7 +29,7 @@ El servicio actual es gratuito, por lo que no solicitamos ni almacenamos tarjeta
 
 ### 4. Retención y Eliminación
 
-- **Inactividad de 7 días o baja voluntaria:** Si tu servidor supera 1 semana sin actividad o decides eliminarlo, los archivos y copias almacenadas en el nodo se borran de forma permanente.
+- **Falta de renovación o baja voluntaria:** Si no renuevas manualmente tu plan gratuito cada 7 días (tras el aviso previo por correo) o decides eliminarlo, los archivos y copias almacenadas en el nodo se borran de forma permanente.
 - **Cuenta:** Puedes solicitar la eliminación de tu cuenta y datos asociados en cualquier momento.
 
 ### 5. Tus Derechos

@@ -142,7 +142,7 @@ const faqEntries = (await getCollection("faq"))
                 </li>
                 <li class="flex items-start gap-2.5">
                   <Minus class="w-4 h-4 text-ink-muted shrink-0 mt-0.5" />
-                  <span>Se elimina si pasa 7 días seguidos sin actividad</span>
+                  <span>Renovación manual cada {SITE.freeRenewalIntervalDays} días (avisamos por correo antes de eliminar)</span>
                 </li>
               </ul>
             </div>
@@ -188,7 +188,7 @@ const faqEntries = (await getCollection("faq"))
                 </li>
                 <li class="flex items-start gap-2.5">
                   <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />
-                  <span>Sin límite de 7 días: tu mundo nunca se borra por inactividad</span>
+                  <span>Sin renovación manual cada {SITE.freeRenewalIntervalDays} días: tu mundo no se borra mientras el plan esté activo</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <Check class="w-4 h-4 text-mint shrink-0 mt-0.5" />

@@ -162,7 +162,7 @@ export const BOT_USE_CASES: BotUseCase[] = [
     description: "Mayor espacio y memoria en nodo exclusivo para bots grandes o con muchos archivos.",
     includes: [
       `${SITE.premiumSpecs.botRamGb} GB de RAM y ${SITE.premiumSpecs.botStorageGb} GB de almacenamiento`,
-      "Sin límite de 7 días por inactividad",
+      `Sin renovación manual cada ${SITE.freeRenewalIntervalDays} días`,
       "Copias de seguridad configurables",
     ],
   },
